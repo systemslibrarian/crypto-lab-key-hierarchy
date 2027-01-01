@@ -138,7 +138,7 @@ export function renderKeysPanel(root: HTMLElement): void {
     panelIntro(
       'Keys down, never up',
       'An organisation sorts its data into classes: the Director may read everything, Finance reads Payroll and Audit, Research reads Audit and the Lab. Each class encrypts its data under its own key. The question is how to hand out keys so that a higher class can work out every lower class’s key — and a lower class can never work out a higher one.',
-      'Akl and Taylor’s 1983 answer: one secret number k0, one public number t for each class, and each class’s key is k0 raised to its t, modulo an RSA modulus M. A class can raise its own key to a further power, but it cannot take a root modulo M.',
+      'Akl and Taylor’s 1983 answer, as MacKinnon et al. (1985) restate it (the 1983 paper itself was not read for this lab): one secret number k0, one public number t for each class, and each class’s key is k0 raised to its t, modulo an RSA modulus M. A class can raise its own key to a further power, but it cannot take a root modulo M.',
     ),
     diagram,
     h('div', { class: 'controls' },

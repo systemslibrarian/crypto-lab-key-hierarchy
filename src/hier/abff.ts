@@ -14,7 +14,7 @@
  * WebCrypto. A class holding t_i decrypts the public y on each edge below it in
  * turn. A tampered edge fails GCM authentication and derivation stops (invariant 5).
  */
-import { path, type Poset } from './poset';
+import { assertPoset, path, type Poset } from './poset';
 import type { RandomBytes } from '../rng';
 
 export const concat = (...parts: Uint8Array[]): Uint8Array => {
@@ -86,6 +86,7 @@ export async function edgeValue(ti: Uint8Array, li: Uint8Array, lj: Uint8Array, 
 
 /** Build the scheme from given secrets and labels; `nonce(i, j)` supplies each edge's nonce. */
 export async function abffFrom(P: Poset, S: readonly Uint8Array[], labels: readonly Uint8Array[], nonce: (i: number, j: number) => Uint8Array): Promise<AbffScheme> {
+  assertPoset(P);
   const t = await Promise.all(P.names.map((_, i) => classT(S[i], labels[i])));
   const k = await Promise.all(P.names.map((_, i) => classK(S[i], labels[i])));
   const edges = new Map<string, Uint8Array>();

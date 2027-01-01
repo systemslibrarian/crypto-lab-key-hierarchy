@@ -159,7 +159,7 @@ export function renderEdgesPanel(root: HTMLElement): void {
     table,
     coalition,
     storage,
-    note('info', 'Encodings: t_i = HMAC-SHA-256(S_i, 0x00 ‖ ℓ_i), k_i = HMAC-SHA-256(S_i, 0x01 ‖ ℓ_i), and for an edge i → j, r = HMAC-SHA-256(t_i, ℓ_j) and the public value is a 12-byte nonce ‖ AES-256-GCM_r(nonce, t_j ‖ k_j) with ℓ_i ‖ ℓ_j as associated data. S, t and k are 32 bytes, labels 16. Atallah et al.’s shortcut edges, which make long paths short, are not built.'),
+    note('info', 'Atallah et al. leave F and Enc abstract: any pseudorandom function, and any semantically secure symmetric cipher. HMAC-SHA-256, AES-256-GCM, the single bytes 0x00 and 0x01 that encode the paper’s 0 and 1 prefixes, the nonce and the associated data are this lab’s concrete choices, not the paper’s text. Encodings: t_i = HMAC-SHA-256(S_i, 0x00 ‖ ℓ_i), k_i = HMAC-SHA-256(S_i, 0x01 ‖ ℓ_i), and for an edge i → j, r = HMAC-SHA-256(t_i, ℓ_j) and the public value is a 12-byte nonce ‖ AES-256-GCM_r(nonce, t_j ‖ k_j) with ℓ_i ‖ ℓ_j as associated data. S, t and k are 32 bytes, labels 16. Atallah et al.’s shortcut edges, which make long paths short, are not built.'),
     threatModel({
       attacker: 'Any group of classes, pooling their secrets.',
       access: 'Their secrets S; every label and every edge value.',

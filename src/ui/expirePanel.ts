@@ -124,7 +124,7 @@ export function renderExpirePanel(root: HTMLElement): void {
     subs,
     h('div', { class: 'action-row spaced' }, run),
     out,
-    note('info', 'The scheme, in Ateniese et al.’s Fig. 3: each class c has a public e_c with secret inverse d_c, each week t a public g_t with secret inverse h_t (inverses modulo φ(n), which only the authority knows). A subscriber to c for weeks λ holds one number, s = k_c^(Π h_t over λ). Their attack needs gcd(e_Sports, g_3) = 1; every exponent here is a distinct 32-bit prime, so it holds. Their general case, a shared factor, is not built.'),
+    note('info', 'Yeh’s own paper was not read for this lab. The scheme is built as Ateniese et al. describe it in their Fig. 3: each class c has a public e_c with secret inverse d_c, each week t a public g_t with secret inverse h_t (inverses modulo φ(n), which only the authority knows). A subscriber to c for weeks λ holds one number, s = k_c^(Π h_t over λ). Their attack needs gcd(e_Sports, g_3) = 1; every exponent here is a distinct 32-bit prime, so it holds. Their general case, a shared factor, is not built.'),
     threatModel({
       attacker: 'Two paying subscribers who share what the service gave them.',
       access: 'Alice’s s for Sports, weeks 1–2; Bob’s s for Business, weeks 2–3; the public n, e and g.',

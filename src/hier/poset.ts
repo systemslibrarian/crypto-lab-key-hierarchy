@@ -30,6 +30,40 @@ export const SIX: Poset = {
   children: [[FINANCE, RESEARCH], [PAYROLL, AUDIT], [AUDIT, LAB], [], [], []],
 };
 
+export class MalformedPoset extends RangeError {}
+
+/**
+ * A "may read" graph defines a partial order only if it has no cycle (antisymmetry):
+ * a cycle would make two classes each other's superior, and each could derive the
+ * other's key. Refuse cycles, self-loops, dangling or repeated edges and duplicate
+ * names before any t is assigned (fail closed). Reflexivity and transitivity come
+ * from `descendants`.
+ */
+export function assertPoset(P: Poset): void {
+  const n = P.names.length;
+  if (n === 0) throw new MalformedPoset('a hierarchy needs at least one class');
+  if (new Set(P.names).size !== n) throw new MalformedPoset('two classes share a name');
+  if (P.children.length !== n) throw new MalformedPoset('one list of children per class');
+  P.children.forEach((cs, i) => {
+    if (new Set(cs).size !== cs.length) throw new MalformedPoset(`${P.names[i]} lists the same edge twice`);
+    for (const c of cs) {
+      if (!Number.isInteger(c) || c < 0 || c >= n) throw new MalformedPoset(`${P.names[i]} has an edge to a class that does not exist`);
+      if (c === i) throw new MalformedPoset(`${P.names[i]} has an edge to itself`);
+    }
+  });
+  // Depth-first search: 1 = on the current path, 2 = finished. Reaching a class on the path is a cycle.
+  const state = new Array<number>(n).fill(0);
+  const visit = (i: number): void => {
+    state[i] = 1;
+    for (const c of P.children[i]) {
+      if (state[c] === 1) throw new MalformedPoset(`the edges make a cycle through ${P.names[c]}: not a partial order`);
+      if (state[c] === 0) visit(c);
+    }
+    state[i] = 2;
+  };
+  for (let i = 0; i < n; i++) if (state[i] === 0) visit(i);
+}
+
 /** Every class i may read: i itself and everything reachable below it. */
 export function descendants(P: Poset, i: number): Set<number> {
   const out = new Set<number>([i]);
@@ -95,6 +129,7 @@ export const FIG2_PRIMES: readonly bigint[] = [2n, 3n, 5n, 7n, 11n, 13n];
  * NOT below i. Then t_j | t_i exactly when i ≤ j, and p_i ∤ t_i blocks coalitions.
  */
 export function primeAssignment(P: Poset, primes: readonly bigint[]): bigint[] {
+  assertPoset(P);
   if (primes.length !== P.names.length) throw new RangeError('one prime per class');
   return P.names.map((_, i) => {
     const d = descendants(P, i);
@@ -114,6 +149,7 @@ const lcm = (a: bigint, b: bigint): bigint => (a / gcdN(a, b)) * b;
  * chain with prime p gets n_i = p^m, and t_i = lcm of n_j over the classes j NOT below i.
  */
 export function canonicalAssignment(P: Poset, chains: readonly (readonly number[])[], primes: readonly bigint[]): { n: bigint[]; t: bigint[] } {
+  assertPoset(P);
   const n = new Array<bigint>(P.names.length).fill(0n);
   chains.forEach((chain, c) => chain.forEach((i, m) => {
     if (m > 0 && !below(P, i, chain[m - 1])) throw new RangeError(`chain ${c} is not totally ordered`);

@@ -9,8 +9,8 @@ import { aklKeys, classChecks, conditionB, derive, freshAklKeys } from './akl';
 import { abffFrom, deriveAbff, EdgeRejected, gcmDecrypt, gcmEncrypt, fromHex, hmacSha256, reachable, setupAbff, toHex, edgeName } from './abff';
 import { abbrev, bitLength, egcd, egcdMany, isProbablePrime, modInverse, modPow, NotInvertible, randomPrime, rsaModulus } from './bigmath';
 import { coalitionAttack, COALITION_SIZE_MESSAGE, pairGrid } from './collusion';
-import { abffAddClass, abffRevokeEdge, aklAddClass, aklRevokeEdge } from './dynamic';
-import { adHoc, ASSIGNMENTS, AUDIT, canonicalAssignment, DIRECTOR, FIG1, FIG2_PRIMES, FIG3_CHAINS, FIG3_PRIMES, FINANCE, LAB, PAYROLL, primeAssignment, RESEARCH, SIX, withoutEdge } from './poset';
+import { abffAddClass, abffRevokeEdge, aklAddClass, aklRevokeEdge, opens } from './dynamic';
+import { adHoc, ASSIGNMENTS, assertPoset, AUDIT, canonicalAssignment, MalformedPoset, withClass, DIRECTOR, FIG1, FIG2_PRIMES, FIG3_CHAINS, FIG3_PRIMES, FINANCE, LAB, PAYROLL, primeAssignment, RESEARCH, SIX, withoutEdge } from './poset';
 import { authorityKey, collude, COLLUSION_SHAPE_MESSAGE, der, privateInfo, setupYeh, subscriberChecks, yehFrom, type Subscriber } from './yeh';
 import { seededBytes } from '../testing/seeded';
 
@@ -300,5 +300,87 @@ describe('adding a class and revoking an edge (brief G)', () => {
     expect(r.exMemberStillDerives).toBe(false);
     expect(r.othersStillDerive).toBe(true);
     expect(r.scheme.P).toEqual(withoutEdge(SIX, FINANCE, AUDIT));
+  });
+});
+
+// Review of 2027-01-01, finding H1: revocation in key epochs, and an alternate route.
+// Expected values by hand from the hierarchy: before the change Director, Finance,
+// Research and Audit reach Audit; after deleting Finance → Audit only Finance loses it,
+// because the Director still has Director → Research → Audit.
+describe('review H1: epochs and alternate routes', () => {
+  const ROUTES_FIN_AUDIT = [
+    { before: true, after: true }, // Director, by Research
+    { before: true, after: false }, // Finance
+    { before: true, after: true }, // Research
+    { before: false, after: false }, // Payroll
+    { before: true, after: true }, // Audit itself
+    { before: false, after: false }, // Lab
+  ];
+  it('review H1: deleting Finance → Audit removes only Finance’s route; the Director keeps Audit through Research (both schemes, walked)', async () => {
+    const r = seededBytes(20);
+    const { n } = rsaModulus(256, r);
+    const a = aklRevokeEdge(SIX, FIG2_PRIMES, FINANCE, AUDIT, n, 5n, r);
+    expect(a.routes).toEqual(ROUTES_FIN_AUDIT);
+    expect(a.oldKeyHeld).toBe(true);
+    const b = await abffRevokeEdge(await setupAbff(SIX, seededBytes(21)), FINANCE, AUDIT, seededBytes(22));
+    expect(b.routes).toEqual(ROUTES_FIN_AUDIT);
+  });
+  it('review H1: deleting Director → Finance takes Finance and Payroll from the Director but not Audit (alternate path)', async () => {
+    const s = await setupAbff(SIX, seededBytes(23));
+    const b = await abffRevokeEdge(s, DIRECTOR, FINANCE, seededBytes(24));
+    expect(b.routes[DIRECTOR]).toEqual({ before: true, after: false });
+    expect(b.relabelled).toEqual([FINANCE, PAYROLL, AUDIT]);
+    const get = async (to: number) => deriveAbff(b.scheme.P, b.scheme.pub, DIRECTOR, b.scheme.t[DIRECTOR], b.scheme.k[DIRECTOR], to);
+    const audit = await get(AUDIT);
+    expect(audit.ok && toHex(audit.key)).toBe(toHex(b.scheme.k[AUDIT]));
+    expect(audit.ok && audit.steps.map((x) => x.from)).toEqual([DIRECTOR, RESEARCH]);
+    expect((await get(FINANCE)).ok).toBe(false);
+    expect((await get(PAYROLL)).ok).toBe(false);
+  });
+  it('review H1: old versus new ciphertext — the epoch-0 record opens with the key Finance kept, the epoch-1 record does not', async () => {
+    const s = await setupAbff(SIX, seededBytes(25));
+    const b = await abffRevokeEdge(s, FINANCE, AUDIT, seededBytes(26));
+    const e = b.epochs;
+    expect(toHex(e.key0)).toBe(toHex(s.k[AUDIT]));
+    expect(toHex(e.key1)).toBe(toHex(b.scheme.k[AUDIT]));
+    expect(toHex(e.key0)).not.toBe(toHex(e.key1));
+    expect(e.held && toHex(e.held)).toBe(toHex(s.k[AUDIT]));
+    expect(e.oldReadable).toBe(true);
+    expect(e.newReadable).toBe(false);
+    // Each record opens with its own epoch's key and only that one.
+    expect(await opens([e.key1], e.record1, 1, e.plaintext1)).toBe(true);
+    expect(await opens([e.key1], e.record0, 0, e.plaintext0)).toBe(false);
+    expect(await opens([e.key0], e.record1, 1, e.plaintext1)).toBe(false);
+    // A record checked under the wrong epoch's associated data is rejected too.
+    expect(await opens([e.key0], e.record0, 1, e.plaintext0)).toBe(false);
+  });
+});
+
+// Review of 2027-01-01, finding H2: malformed partial orders are refused before any t is assigned.
+describe('review H2: malformed partial orders', () => {
+  const bad: [string, { names: string[]; children: number[][] }][] = [
+    ['a cycle', { names: ['A', 'B', 'C'], children: [[1], [2], [0]] }],
+    ['a two-class cycle', { names: ['A', 'B'], children: [[1], [0]] }],
+    ['a self-loop', { names: ['A', 'B'], children: [[0, 1], []] }],
+    ['an edge to a class that does not exist', { names: ['A', 'B'], children: [[2], []] }],
+    ['the same edge twice', { names: ['A', 'B'], children: [[1, 1], []] }],
+    ['two classes with one name', { names: ['A', 'A'], children: [[1], []] }],
+    ['a missing children list', { names: ['A', 'B'], children: [[1]] }],
+    ['no classes', { names: [], children: [] }],
+  ];
+  it('review H2: cycles, self-loops, dangling and repeated edges and duplicate names are refused by every assignment', async () => {
+    for (const [what, P] of bad) {
+      expect(() => assertPoset(P), what).toThrow(MalformedPoset);
+      expect(() => primeAssignment(P, P.names.map((_, i) => [2n, 3n, 5n][i])), what).toThrow(MalformedPoset);
+      expect(() => canonicalAssignment(P, [P.names.map((_, i) => i)], [2n]), what).toThrow(MalformedPoset);
+      await expect(abffFrom(P, P.names.map(() => new Uint8Array(32)), P.names.map(() => new Uint8Array(16)), () => new Uint8Array(12)), what).rejects.toThrow(MalformedPoset);
+    }
+    expect(() => primeAssignment({ names: ['A', 'B', 'C'], children: [[1], [2], [0]] }, [2n, 3n, 5n])).toThrow(/cycle/);
+  });
+  it('review H2: the lab’s own hierarchies are accepted, including a redundant but acyclic edge', () => {
+    expect(() => assertPoset(SIX)).not.toThrow();
+    expect(() => assertPoset(withClass(SIX, 'Archive', RESEARCH))).not.toThrow();
+    expect(() => assertPoset(withoutEdge(SIX, FINANCE, AUDIT))).not.toThrow();
+    expect(() => assertPoset({ names: ['A', 'B', 'C'], children: [[1, 2], [2], []] })).not.toThrow();
   });
 });

@@ -304,4 +304,63 @@ test.describe('displayed claims', () => {
     const opened = gcmOpen(hmac(tOf(2), hb(a.abff.labels[6])), hb(a.abff.edges['2>6']), Buffer.concat([hb(a.abff.labels[2]), hb(a.abff.labels[6])]));
     expect(opened.toString('hex')).toBe(Buffer.concat([tOf(6), kOf(6)]).toString('hex'));
   });
+
+  test('review H1: key epochs and routes after revoking Finance → Audit — both records re-opened with node:crypto, routes from the hierarchy', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Adding and revoking/);
+    await expect(page.locator('#dy-table')).toBeVisible({ timeout: 60_000 });
+    type Ep = { routes: { akl: { before: boolean; after: boolean }[]; abff: { before: boolean; after: boolean }[] }; epochs: { aklOldKeyHeld: boolean; S_Audit: string; labelBefore: string; labelAfter: string; key0: string; key1: string; held: string | null; record0: string; record1: string; plaintext0: string; plaintext1: string; oldReadable: boolean; newReadable: boolean } };
+    const r = await raw<Ep>(page, 'dy-raw');
+    // Routes, from the hierarchy written out in this file: who may read Audit before and after.
+    const AFTER = { ...READS, 0: [0, 1, 2, 3, 4, 5], 1: [1, 3] };
+    const expected = [0, 1, 2, 3, 4, 5].map((c) => ({ before: mayRead(c, 4), after: mayRead(c, 4, AFTER) }));
+    expect(expected.filter((x) => x.before && !x.after).length).toBe(1);
+    expect(r.routes.akl).toEqual(expected);
+    expect(r.routes.abff).toEqual(expected);
+    for (const f of ['akl-routes', 'abff-routes']) {
+      await expect(page.locator(`[data-field="${f}"]`)).toContainText('Lost: Finance.');
+      await expect(page.locator(`[data-field="${f}"]`)).toContainText('Director (by the other route, Director → Research → Audit)');
+    }
+    // Epoch keys: k = HMAC-SHA-256(S, 0x01 ‖ ℓ) with Audit's label before and after.
+    const e = r.epochs;
+    const k0 = hmac(hb(e.S_Audit), Buffer.concat([Buffer.from([1]), hb(e.labelBefore)]));
+    const k1 = hmac(hb(e.S_Audit), Buffer.concat([Buffer.from([1]), hb(e.labelAfter)]));
+    expect(e.key0).toBe(k0.toString('hex'));
+    expect(e.key1).toBe(k1.toString('hex'));
+    expect(e.key0).not.toBe(e.key1);
+    expect(e.held).toBe(e.key0);
+    const open = (key: Buffer, rec: string, epoch: number): string => gcmOpen(key, hb(rec), Buffer.from(`epoch ${epoch}`)).toString('utf8');
+    expect(open(k0, e.record0, 0)).toBe(e.plaintext0);
+    expect(open(k1, e.record1, 1)).toBe(e.plaintext1);
+    expect(() => open(k0, e.record1, 1)).toThrow();
+    expect(e.oldReadable).toBe(true);
+    expect(e.newReadable).toBe(false);
+    expect(e.aklOldKeyHeld).toBe(true);
+    await expect(page.locator('[data-verdict="abff-epoch-old"]')).toContainText('epoch-0 record: opens with the Audit key Finance kept');
+    await expect(page.locator('[data-verdict="abff-epoch-new"]')).toContainText('epoch-1 record: does not open');
+    await expect(page.locator('[data-verdict="akl-epoch-old"]')).toContainText('old data stays readable');
+    await expect(page.locator('[data-verdict="akl-epoch-new"]')).toContainText('new k0: epoch-1 data unreadable');
+    const note = page.locator('#dy-epochs');
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('Nothing is erased');
+    await expect(note).toContainText('Deleting an edge is not removing a person');
+    await expect(note).toContainText('the Director still reaches Audit through Research');
+  });
+
+  test('review H2 and H3: direction, condition (b), the grid and security kept apart; every borrowed scheme attributed and the encodings marked as this lab’s', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('#panel-keys .panel-intro')).toContainText('as MacKinnon et al. (1985) restate it (the 1983 paper itself was not read for this lab)');
+    await openTab(page, /Two classes, one key/);
+    const kinds = page.locator('#tk-kinds');
+    await expect(kinds).toBeVisible();
+    await expect(kinds.locator('dt')).toHaveText(['Direction (divisibility)', 'Condition (b) (a gcd test)', 'The pair grid (an observation)', 'Security (assumed, not shown)']);
+    await expect(kinds).toContainText('refuses one before it assigns any t');
+    await expect(kinds).toContainText('not a security proof');
+    await expect(kinds).toContainText('p and q random, secret and destroyed');
+    await expect(kinds).toContainText('No proof is run on this page.');
+    await openTab(page, /Keys that expire/);
+    await expect(page.locator('#panel-expire')).toContainText('Yeh’s own paper was not read for this lab. The scheme is built as Ateniese et al. describe it in their Fig. 3');
+    await openTab(page, /Edge tokens/);
+    await expect(page.locator('#panel-edges')).toContainText('are this lab’s concrete choices, not the paper’s text');
+  });
 });

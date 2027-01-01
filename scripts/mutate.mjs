@@ -159,6 +159,48 @@ export const MUTATIONS = [
     replace: '--text-dim: #4a525c;',
     owner: A11Y,
   },
+  {
+    id: 'M19', what: 'review H1: the ex-member is handed the epoch-1 key, so the new record opens',
+    file: 'src/hier/dynamic.ts',
+    anchor: '  const exKeys = [held, after.get(to)?.k].filter((k): k is Uint8Array => !!k);',
+    replace: '  const exKeys = [held, after.get(to)?.k, rebuilt.k[to]].filter((k): k is Uint8Array => !!k);',
+    owner: CLAIM('review H1: key epochs and routes after revoking Finance → Audit'),
+  },
+  {
+    id: 'M20', what: 'review H1: routes after the change walked on the OLD public values',
+    file: 'src/hier/dynamic.ts',
+    anchor: '  for (let c = 0; c < s.P.names.length; c++) routes.push({ before: await reachesKey(s, c), after: await reachesKey(rebuilt, c) });',
+    replace: '  for (let c = 0; c < s.P.names.length; c++) routes.push({ before: await reachesKey(s, c), after: await reachesKey(s, c) });',
+    owner: CLAIM('review H1: key epochs and routes after revoking Finance → Audit'),
+  },
+  {
+    id: 'M21', what: 'review H1: Akl–Taylor’s pre-change Audit key derived with the NEW t (oldKeyHeld wrong)',
+    file: 'src/hier/dynamic.ts',
+    anchor: '  const held = derive(M, diff.before, from, old.K[from], to);',
+    replace: '  const held = derive(M, diff.after, from, old.K[from], to);',
+    owner: UNIT('review H1: deleting Finance → Audit removes only Finance’s route'),
+  },
+  {
+    id: 'M22', what: 'review H2: a cycle is not refused',
+    file: 'src/hier/poset.ts',
+    anchor: '      if (state[c] === 1) throw new MalformedPoset(`the edges make a cycle through ${P.names[c]}: not a partial order`);',
+    replace: '      if (state[c] === 1) continue;',
+    owner: UNIT('review H2: cycles, self-loops, dangling and repeated edges and duplicate names are refused by every assignment'),
+  },
+  {
+    id: 'M23', what: 'review H2: the four-kinds note dropped from exhibit 02',
+    file: 'src/ui/collusionPanel.ts',
+    anchor: "    h('div', { class: 'callout callout-info', id: 'tk-kinds' },",
+    replace: "    h('div', { class: 'callout callout-info', id: 'tk-kinds-gone', hidden: '' },",
+    owner: CLAIM('review H2 and H3: direction, condition (b), the grid and security kept apart'),
+  },
+  {
+    id: 'M24', what: 'review H1: the epochs note dropped from exhibit 05',
+    file: 'src/ui/dynamicPanel.ts',
+    anchor: "    h('div', { class: 'callout callout-caveat', id: 'dy-epochs' },",
+    replace: "    h('div', { class: 'callout callout-caveat', id: 'dy-epochs-gone', hidden: '' },",
+    owner: CLAIM('review H1: key epochs and routes after revoking Finance → Audit'),
+  },
 ];
 
 // Vitest colours its summary even through a pipe, and the colour codes sit between
