@@ -1,6 +1,6 @@
 /**
- * Expected values come from the papers (MacKinnon et al. Figs. 1–3, Ateniese et al.
- * §4.2), from RFC 4231 and the GCM specification, or from the brief author's
+ * Expected values come from the papers (Akl–Taylor Figs. 1–2, MacKinnon et al. Fig. 3,
+ * Yeh 2005 and 2008, Ateniese et al. §4.2), from RFC 4231 and the GCM specification, or from the brief author's
  * independent Python computation (docs/brief.md, acceptance checks A–G) — never from
  * this implementation's output.
  */
@@ -11,7 +11,7 @@ import { abbrev, bitLength, egcd, egcdMany, isProbablePrime, modInverse, modPow,
 import { coalitionAttack, COALITION_SIZE_MESSAGE, pairGrid } from './collusion';
 import { abffAddClass, abffRevokeEdge, aklAddClass, aklRevokeEdge, opens } from './dynamic';
 import { adHoc, ASSIGNMENTS, assertPoset, AUDIT, canonicalAssignment, MalformedPoset, withClass, DIRECTOR, FIG1, FIG2_PRIMES, FIG3_CHAINS, FIG3_PRIMES, FINANCE, LAB, PAYROLL, primeAssignment, RESEARCH, SIX, withoutEdge } from './poset';
-import { authorityKey, collude, COLLUSION_SHAPE_MESSAGE, der, privateInfo, setupYeh, subscriberChecks, yehFrom, type Subscriber } from './yeh';
+import { authorityKey, collude, COLLUSION_SHAPE_MESSAGE, der, derExponent, eRoot, privateInfo, setupYeh, subscriberChecks, yehFrom, yehScheme, type Subscriber } from './yeh';
 import { seededBytes } from '../testing/seeded';
 
 const ORDER = ['Director', 'Finance', 'Research', 'Payroll', 'Audit', 'Lab'];
@@ -200,6 +200,69 @@ describe('Yeh’s time-bound scheme and Ateniese et al.’s collusion (brief D)'
   it('FAIL-CLOSED: the wrong shape of coalition is refused', () => {
     expect(() => collude(A.pub, bob, alice)).toThrow(COLLUSION_SHAPE_MESSAGE);
     expect(() => collude(A.pub, alice, { ...bob, lambda: [3, 4] })).toThrow(COLLUSION_SHAPE_MESSAGE);
+  });
+});
+
+describe('Yeh’s own papers (CIKM 2005 §2–3; IPL 2008 §2–3), checked against the lab’s implementation', () => {
+  // Yeh’s Fig. 1: C1 above C2 and C3; C4 and C5 below C2; C5 and C6 below C3. Each class with the
+  // classes C_k ⪯ C_i, itself included. Toy parameters; every expected number below was computed by
+  // a separate Python script (pow(·, −1, φ) and pow(a, ·, n)), not by this lab’s code.
+  const FIG1 = { C1: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'], C2: ['C2', 'C4', 'C5'], C3: ['C3', 'C5', 'C6'], C4: ['C4'], C5: ['C5'], C6: ['C6'] };
+  const e = { C1: 7n, C2: 11n, C3: 13n, C4: 17n, C5: 19n, C6: 23n };
+  const g = [0n, 29n, 31n, 37n, 41n, 43n]; // periods 1..5, as in Yeh’s example
+  const Y = yehScheme(FIG1, 1019n, 1031n, e, g, 3n);
+  const n = Y.n;
+  const userKey = (c: keyof typeof FIG1, T: number[]) => modPow(Y.k[c], T.reduce((x, y) => (x * Y.h[y]) % Y.phi, 1n), n);
+  const K = (c: keyof typeof FIG1, t: number) => modPow(Y.k[c], Y.h[t], n);
+  it('Yeh 2005 §2: class keys K_i = a^{Π d_k over C_k ⪯ C_i} for the six classes of his Fig. 1', () => {
+    expect(n).toBe(1050589n);
+    expect(['C1', 'C2', 'C3', 'C4', 'C5', 'C6'].map((c) => Y.k[c])).toEqual([692370n, 582932n, 330790n, 133386n, 461204n, 312628n]);
+  });
+  it('Yeh 2005 §2 example: a user in C2 for periods 2–4 derives exactly K2,2…K5,4 (9 of 30), and K5,3 = a^{d5 h3} = 508986', () => {
+    const s = userKey('C2', [2, 3, 4]);
+    expect(s).toBe(486690n);
+    const got: string[] = [];
+    for (const c of Object.keys(FIG1) as (keyof typeof FIG1)[]) for (let t = 1; t <= 5; t++) if (modPow(s, derExponent(FIG1, e, g, 'C2', [2, 3, 4], c, t), n) === K(c, t)) got.push(`${c},${t}`);
+    expect(got).toEqual(['C2,2', 'C2,3', 'C2,4', 'C4,2', 'C4,3', 'C4,4', 'C5,2', 'C5,3', 'C5,4']);
+    expect(derExponent(FIG1, e, g, 'C2', [2, 3, 4], 'C5', 3)).toBe(11n * 17n * 31n * 41n); // e2 e4 g2 g4, as Yeh writes it
+    expect(modPow(s, 11n * 17n * 31n * 41n, n)).toBe(508986n);
+    expect(K('C5', 3)).toBe(508986n);
+    // §3, "Attack by an insider": the same formula aimed at C6 gives a^{h3}, not K6,3.
+    expect(modPow(s, derExponent(FIG1, e, g, 'C2', [2, 3, 4], 'C6', 3), n)).toBe(1004219n);
+    expect(K('C6', 3)).toBe(757429n);
+  });
+  it('Yeh 2005 §3: the pair he says cannot collude — A in C2 for periods 1–3, B in C5 for 1–5 — derives K2,5 = 222415 by Lemma 4.10’s root step', () => {
+    const sA = userKey('C2', [1, 2, 3]);
+    const sB = userKey('C5', [1, 2, 3, 4, 5]);
+    const beta = modPow(sA, derExponent(FIG1, e, g, 'C2', [1, 2, 3], 'C2', 3), n); // A’s own K2,3 = a^{d2 d4 d5 h3}
+    const w = modPow(sB, 29n * 31n * 41n, n); // a^{d5 h3 h5}, from B’s key and public g1 g2 g4
+    expect(modPow(beta, 11n * 17n, n)).toBe(modPow(w, 43n, n)); // β^{e2 e4} = w^{g5} = a^{d5 h3}
+    const r = eRoot(beta, 11n * 17n, w, 43n, n);
+    expect(r.a * 11n * 17n + r.b * 43n).toBe(1n);
+    expect(modPow(r.gamma, 11n * 17n, n)).toBe(w);
+    expect(modPow(r.gamma, 37n, n)).toBe(222415n); // γ^{g3} = a^{d2 d4 d5 h5}
+    expect(K('C2', 5)).toBe(222415n);
+  });
+  it('Yeh 2008 §3: his set-based example pair — A in C2 for {1, 3}, B in C5 for {1, 3, 5} — derives K2,5 the same way', () => {
+    const sA = userKey('C2', [1, 3]);
+    const sB = userKey('C5', [1, 3, 5]);
+    const beta = modPow(sA, derExponent(FIG1, e, g, 'C2', [1, 3], 'C2', 3), n);
+    const w = modPow(sB, 29n, n);
+    expect(modPow(eRoot(beta, 11n * 17n, w, 43n, n).gamma, 37n, n)).toBe(222415n);
+  });
+  it('Yeh 2008 (sets of periods): the lab’s collude() on A in Sports for {1, 3} and B in Business for {3, 5} gives k_{u,5} = 554616', () => {
+    const S = yehFrom(1019n, 1031n, { u: 7n, v: 11n, w: 13n }, [0n, 17n, 19n, 23n, 29n, 31n], 3n);
+    const a: Subscriber = { name: 'A', cls: 'u', lambda: [1, 3], s: privateInfo(S, 'u', [1, 3]) };
+    const b: Subscriber = { name: 'B', cls: 'v', lambda: [3, 5], s: privateInfo(S, 'v', [3, 5]) };
+    const r = collude(S.pub, a, b);
+    expect(r.relationHolds && r.rootHolds).toBe(true);
+    expect(r.key).toBe(554616n);
+    expect(authorityKey(S, 'u', 5)).toBe(554616n);
+    expect(der(S.pub, a, 'u', 5).ok).toBe(false);
+    expect(der(S.pub, b, 'u', 3).ok).toBe(false);
+  });
+  it('FAIL-CLOSED: the root step refuses exponents that share a factor', () => {
+    expect(() => eRoot(2n, 6n, 3n, 9n, 1050589n)).toThrow('gcd(e_u, g_t3) ≠ 1: the basic attack does not apply');
   });
 });
 

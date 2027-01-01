@@ -89,7 +89,7 @@ class KitTests(unittest.TestCase):
         for key in ("fig1", "fig2"):
             self.assertEqual([pow(a["k0"], t, a["M"]) for t in a[key]["t"]], a[key]["K"])
         self.assertEqual(a["fig1"]["K"], [7, 49, 343, 2401, 1261, 2534])
-        # MacKinnon et al.'s example: K_Payroll^-2 * K_Lab = k0.
+        # Akl and Taylor's Fig. 1 break (1983, p. 243): K_Payroll^-2 * K_Lab = k0.
         self.assertEqual(pow(a["fig1"]["K"][3], -2, a["M"]) * a["fig1"]["K"][5] % a["M"], a["k0"])
         worked, control = load(WORKED), load(CONTROL)
         self.assertEqual(len(data["cases"]), 9)

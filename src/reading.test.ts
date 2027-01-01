@@ -15,7 +15,7 @@ const generatedSection = page.slice(
   page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
   page.indexOf('<!-- END GENERATED FURTHER READING -->'),
 );
-const expectedDois = ['10.1145/357369.357372', '10.1109/tc.1985.1676635', '10.1145/1180405.1180441', '10.1145/1455526.1455531', '10.17487/RFC2104', '10.6028/NIST.SP.800-38D'];
+const expectedDois = ['10.1145/357369.357372', '10.1109/tc.1985.1676635', '10.1145/1099554.1099629', '10.1016/j.ipl.2007.08.017', '10.1145/1180405.1180441', '10.1145/1455526.1455531', '10.17487/RFC2104', '10.6028/NIST.SP.800-38D'];
 const markerOf = (link: { doi?: string | null; url?: string; officialSource?: string }): string =>
   link.doi ? `doi:${link.doi}` : (link.url ?? link.officialSource)!;
 

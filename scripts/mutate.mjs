@@ -78,8 +78,8 @@ export const MUTATIONS = [
   {
     id: 'M07', what: 'Yeh’s Der keeps the target’s own e in the class part of the exponent',
     file: 'src/hier/yeh.ts',
-    anchor: '  const classPart = ACCESS[sub.cls].filter((w) => !ACCESS[target].includes(w)).map((w) => pub.e[w]);',
-    replace: '  const classPart = ACCESS[sub.cls].filter((w) => !ACCESS[target].includes(w) || w === target).map((w) => pub.e[w]);',
+    anchor: '  const classPart = access[cls].filter((w) => !access[target].includes(w)).map((w) => e[w]);',
+    replace: '  const classPart = access[cls].filter((w) => !access[target].includes(w) || w === target).map((w) => e[w]);',
     owner: CLAIM('keys that expire: Ateniese et al.’s attack re-derived from the published p and q'),
   },
   {
@@ -200,6 +200,27 @@ export const MUTATIONS = [
     anchor: "    h('div', { class: 'callout callout-caveat', id: 'dy-epochs' },",
     replace: "    h('div', { class: 'callout callout-caveat', id: 'dy-epochs-gone', hidden: '' },",
     owner: CLAIM('review H1: key epochs and routes after revoking Finance → Audit'),
+  },
+  {
+    id: 'M25', what: 'originals check: Lemma 4.10’s root step with the Bézout coefficients swapped (β^a·α^b)',
+    file: 'src/hier/yeh.ts',
+    anchor: '  return { a, b, gamma: (modPow(beta, b, n) * modPow(alpha, a, n)) % n };',
+    replace: '  return { a, b, gamma: (modPow(beta, a, n) * modPow(alpha, b, n)) % n };',
+    owner: UNIT('Yeh 2005 §3: the pair he says cannot collude'),
+  },
+  {
+    id: 'M26', what: 'originals check: Der’s time part drops the wrong period (t + 1 instead of t)',
+    file: 'src/hier/yeh.ts',
+    anchor: '  const timePart = periods.filter((r) => r !== t).map((r) => g[r]);',
+    replace: '  const timePart = periods.filter((r) => r !== t + 1).map((r) => g[r]);',
+    owner: UNIT('Yeh 2005 §2 example: a user in C2 for periods 2–4'),
+  },
+  {
+    id: 'M27', what: 'originals check: Yeh’s class key leaves out the class’s own d',
+    file: 'src/hier/yeh.ts',
+    anchor: '  for (const c of Object.keys(access)) k[c] = modPow(k0, prodMod(access[c].map((x) => d[x]), phi), n);',
+    replace: '  for (const c of Object.keys(access)) k[c] = modPow(k0, prodMod(access[c].filter((x) => x !== c).map((x) => d[x]), phi), n);',
+    owner: UNIT('Yeh 2005 §2: class keys'),
   },
 ];
 

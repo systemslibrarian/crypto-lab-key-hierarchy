@@ -1,5 +1,5 @@
 /**
- * Akl–Taylor key assignment (ACM TOCS 1983, as MacKinnon et al. §II restate it).
+ * Akl–Taylor key assignment (ACM TOCS 1983, §3.2, eq. (1)).
  *
  * The authority picks an RSA modulus M = p·q and a secret k0; class i gets the
  * public integer t_i and the key K_i = k0^{t_i} mod M. A class j above i derives
@@ -73,7 +73,7 @@ export interface ConditionB {
   readonly outsiders: number[];
   /** gcd of their t's. */
   readonly g: bigint;
-  /** MacKinnon et al.'s condition (b): g does not divide t_cls. */
+  /** Akl–Taylor's Proposition 2, as MacKinnon et al.'s condition (b): g does not divide t_cls. */
   readonly holds: boolean;
 }
 

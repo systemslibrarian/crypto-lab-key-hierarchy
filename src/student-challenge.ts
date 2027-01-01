@@ -150,7 +150,7 @@ export function mountHierChallenge(panel: HTMLElement): void {
         'Before running, predict the success rate of the worked program in each exercise.',
         'Run the starter, the worked program and the control on each exercise. Do the results match your predictions?',
         'Explain why Payroll and Lab reach the Director under the ad hoc assignment and stop at k0 to a power under the primes.',
-        'Exhibit 02 runs every pair against every target. Say which condition MacKinnon et al. add, and why checking each class alone cannot find the problem.',
+        'Exhibit 02 runs every pair against every target. Say which condition Akl and Taylor’s Proposition 2 gives (MacKinnon et al.’s condition (b)), and why checking each class alone cannot find the problem.',
       ],
       handIn: 'Hand in your Python program, your predictions, the measured success rates with their intervals, and one paragraph on what a coalition can compute from powers of one secret.',
       link: { href: 'https://github.com/systemslibrarian/crypto-lab-key-hierarchy/blob/main/docs/attack-challenge.md', label: 'Instructor and student worksheet' },

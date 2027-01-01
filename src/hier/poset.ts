@@ -1,7 +1,8 @@
 /**
  * The access hierarchy: a poset of security classes, drawn as a DAG of "may read"
- * edges from a higher class to a lower one. Throughout the lab it is MacKinnon et
- * al.'s six-class example (IEEE TC 1985, Figs. 1–3) with plain names.
+ * edges from a higher class to a lower one. Throughout the lab it is Akl and
+ * Taylor's six-class example (ACM TOCS 1983, Figs. 1–2; reprinted by MacKinnon et al.,
+ * IEEE TC 1985, Figs. 1–3) with plain names.
  *
  *              Director
  *             /        \
@@ -113,9 +114,9 @@ export function withoutEdge(P: Poset, from: number, to: number): Poset {
   return { names: [...P.names], children: P.children.map((c, i) => (i === from ? c.filter((x) => x !== to) : [...c])) };
 }
 
-// ── The three assignments of MacKinnon et al. ────────────────────────────────
+// ── The three assignments: Akl–Taylor's Figs. 1–2, MacKinnon et al.'s Fig. 3 ──
 
-/** Fig. 1: an ad hoc assignment that satisfies the divisibility condition. */
+/** Fig. 1 (Akl and Taylor 1983, p. 243): an ad hoc assignment that satisfies the divisibility condition. */
 export const FIG1: readonly bigint[] = [1n, 2n, 3n, 4n, 6n, 9n];
 
 /** The ad hoc family (1, a, b, a², ab, b²) of which Fig. 1 is a = 2, b = 3 (used by the Challenge). */
@@ -125,7 +126,7 @@ export const adHoc = (a: bigint, b: bigint): bigint[] => [1n, a, b, a * a, a * b
 export const FIG2_PRIMES: readonly bigint[] = [2n, 3n, 5n, 7n, 11n, 13n];
 
 /**
- * Akl–Taylor's assignment (MacKinnon et al. eq. (2)): t_i = Π p_j over the classes j
+ * Akl–Taylor's assignment (their eq. (2), Fig. 2): t_i = Π p_j over the classes j
  * NOT below i. Then t_j | t_i exactly when i ≤ j, and p_i ∤ t_i blocks coalitions.
  */
 export function primeAssignment(P: Poset, primes: readonly bigint[]): bigint[] {
@@ -166,7 +167,7 @@ export function canonicalAssignment(P: Poset, chains: readonly (readonly number[
 export type AssignmentId = 'fig1' | 'fig2' | 'fig3';
 
 export const ASSIGNMENTS: Readonly<Record<AssignmentId, { label: string; short: string; t: () => bigint[] }>> = {
-  fig1: { label: 'Ad hoc (MacKinnon et al., Fig. 1)', short: 'ad hoc', t: () => [...FIG1] },
+  fig1: { label: 'Ad hoc (Akl–Taylor, Fig. 1)', short: 'ad hoc', t: () => [...FIG1] },
   fig2: { label: 'Akl–Taylor primes (Fig. 2)', short: 'primes', t: () => primeAssignment(SIX, FIG2_PRIMES) },
-  fig3: { label: 'Canonical (Fig. 3)', short: 'canonical', t: () => canonicalAssignment(SIX, FIG3_CHAINS, FIG3_PRIMES).t },
+  fig3: { label: 'Canonical (MacKinnon et al., Fig. 3)', short: 'canonical', t: () => canonicalAssignment(SIX, FIG3_CHAINS, FIG3_PRIMES).t },
 };

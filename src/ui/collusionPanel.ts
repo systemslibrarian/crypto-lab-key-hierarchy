@@ -1,6 +1,7 @@
 /**
- * Exhibit 02 — Two classes, one key. MacKinnon et al.'s three assignments for the
- * same poset (Figs. 1–3), every single-class check, and a coalition attacking a key
+ * Exhibit 02 — Two classes, one key. Three assignments for the same poset: Akl and
+ * Taylor's ad hoc and prime assignments (their Figs. 1 and 2) and MacKinnon et al.'s
+ * canonical one (their Fig. 3), every single-class check, and a coalition attacking a key
  * by the gcd route. The §4.1d fixture: Fig. 1, Payroll + Lab, target Director.
  */
 import { classChecks, conditionB, freshAklKeys, type AklKeys } from '../hier/akl';
@@ -14,7 +15,7 @@ import { bigCode, hx, list, nameOf } from './fmt';
 import { getModulus, onModulusChange } from './store';
 
 export const NEGATIVE_CLAIM =
-  'Passing every single-class check — each class derives exactly the classes below it — does not make an Akl–Taylor assignment collusion-resistant. On MacKinnon et al.’s Fig. 1 assignment, Payroll and Lab together compute the Director’s key, and with it every key in the hierarchy.';
+  'Passing every single-class check — each class derives exactly the classes below it — does not make an Akl–Taylor assignment collusion-resistant. On Akl and Taylor’s own Fig. 1 assignment, Payroll and Lab together compute the Director’s key, and with it every key in the hierarchy.';
 
 const COUNT = ['NO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX'];
 
@@ -107,7 +108,7 @@ export function renderCollusionPanel(root: HTMLElement): void {
       ...attackView(r, k, ms, z),
       ...(v ? [v] : []),
       exposed && allGreen ? h('div', { class: 'negative-claim', 'data-claim': 'negative' }, h('p', { class: 'negative-claim-title' }, 'What the single-class checks do NOT guarantee'), h('p', {}, NEGATIVE_CLAIM)) : '',
-      h('h3', {}, 'Why: MacKinnon et al.’s condition (b)'),
+      h('h3', {}, 'Why: the gcd condition (Akl–Taylor’s Proposition 2, MacKinnon et al.’s condition (b))'),
       h('p', {}, 'For each class, take the gcd of the t of every class that may NOT read it. If that gcd divides the class’s own t, a coalition of outsiders can reach its key. The condition is about groups, so no single-class check can see it.'),
       h('div', { class: 'table-wrap', role: 'region', 'aria-label': 'Condition (b) for every class', tabindex: '0' },
         h('table', { class: 'kat-table', id: 'tk-condb' },
@@ -178,7 +179,7 @@ export function renderCollusionPanel(root: HTMLElement): void {
     panelIntro(
       'Two classes, one key',
       'Exhibit 01 checked each class on its own. But classes can talk to each other. Two classes that put their keys together can multiply and divide them — and every key is a power of the same secret k0.',
-      'MacKinnon, Taylor, Meijer and Akl (1985) showed that a choice of t that passes every single-class check can still let two classes compute a key neither may read. Pick an assignment, a coalition and a target, and pool the keys.',
+      'Akl and Taylor (1983) showed it themselves: their own ad hoc choice of t passes every single-class check and still lets two classes compute a key neither may read. Their Proposition 2 says exactly when a group can: when the gcd of its t divides the target’s t. Pick an assignment, a coalition and a target, and pool the keys.',
     ),
     diagram,
     h('div', { class: 'controls' },
@@ -190,24 +191,24 @@ export function renderCollusionPanel(root: HTMLElement): void {
     ),
     out,
     grid,
-    note('info', 'Fig. 1 is MacKinnon et al.’s own example of an ad hoc assignment (t = 1, 2, 3, 4, 6, 9) and its break, K_Payroll^−2 · K_Lab = k0^(−8+9) = k0. Fig. 2 is Akl–Taylor’s prime assignment; Fig. 3 is MacKinnon et al.’s canonical assignment, built from chains of prime powers, which keeps condition (b) with smaller numbers.'),
+    note('info', 'Fig. 1 is Akl and Taylor’s ad hoc assignment (t = 1, 2, 3, 4, 6, 9) and its break, K_Payroll^−2 · K_Lab = k0^(−8+9) = k0, both in their 1983 paper (§3.2). Fig. 2 is their prime assignment, eq. (2), which their Proposition 3 shows no coalition can break this way. MacKinnon, Taylor, Meijer and Akl (1985) reprint both figures; Fig. 3 is their canonical assignment, built from chains of prime powers, which keeps condition (b) with smaller numbers.'),
     h('div', { class: 'callout callout-info', id: 'tk-kinds' },
       h('p', {}, h('strong', {}, 'Four different things. Keep them apart.')),
       h('dl', { class: 'readout' },
         h('dt', {}, 'Direction (divisibility)'),
         h('dd', {}, 'Which class derives which key: t_holder divides t_target. It is checked one class at a time. A “may read” graph with a cycle is not a partial order, and the code refuses one before it assigns any t.'),
         h('dt', {}, 'Condition (b) (a gcd test)'),
-        h('dd', {}, 'MacKinnon et al.’s group condition, so that the gcd route stops short of every key. The table above is arithmetic about these t values, not a security proof.'),
+        h('dd', {}, 'Akl and Taylor’s Proposition 2, written by MacKinnon et al. as condition (b): for every class, the gcd of its outsiders’ t must not divide its own t. The table above is arithmetic about these t values, not a security proof.'),
         h('dt', {}, 'The pair grid (an observation)'),
         h('dd', {}, 'Every pair of classes against every key neither may read, by the gcd route only. Larger coalitions and other attacks are not tried there.'),
         h('dt', {}, 'Security (assumed, not shown)'),
-        h('dd', {}, 'Stopping at k0^g is only enough if g-th roots modulo M are hard to take. That also assumes honest parameter generation: p and q random, secret and destroyed, k0 random, M too large to factor. If p or q leaks, the assumption no longer holds. No proof is run on this page.'))),
+        h('dd', {}, 'Akl and Taylor’s Appendix A rests on one belief: that taking r-th roots modulo M, for any whole r > 1, is as hard as factoring M (Rabin had proved it for r = 2). Under it, no method that works for every k0 turns a coalition’s keys into a key whose t their gcd does not divide. The belief needs M to stay unfactored: p and q random, secret and destroyed. If p or q leaks, it no longer holds. No proof is run on this page.'))),
     threatModel({
       attacker: 'Two or more classes, pooling the keys the authority gave them.',
       access: 'Their keys; every class’s public t; the modulus M.',
       trusted: 'The authority and the hardness of taking roots modulo M.',
       success: 'The key of a class that no member of the coalition may read, equal to the authority’s.',
-      notShown: 'That the gcd route is the ONLY attack. When it stops at k0^g, going further needs a g-th root modulo M; the proofs that this is hard came later and rest on RSA-type assumptions.',
+      notShown: 'That the gcd route is the ONLY attack. Akl and Taylor argue it (Proposition 2 and Appendix A) from the belief that roots modulo M are as hard as factoring; the page runs the gcd route, not that argument.',
     }),
   );
   drawDiagram();

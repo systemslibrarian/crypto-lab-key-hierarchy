@@ -30,7 +30,7 @@ export const gcd = (a: bigint, b: bigint): bigint => egcd(a, b).g;
 
 /**
  * gcd of a list and coefficients c with Σ c_i·xs_i = g, by folding extended Euclid
- * (MacKinnon et al. §II: "an integral combination of their t_j's").
+ * (Akl–Taylor, proof of Proposition 2; MacKinnon et al. §II restate it).
  */
 export function egcdMany(xs: readonly bigint[]): { g: bigint; coeffs: bigint[] } {
   if (xs.length === 0) throw new RangeError('egcdMany needs at least one number');

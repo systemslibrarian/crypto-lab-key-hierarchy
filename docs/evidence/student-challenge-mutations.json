@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2027-01-01T18:13:40.906Z",
+  "recordedAt": "2027-01-01T20:51:04.308Z",
   "baselinePassed": 7,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-C8zUjS5i.js index-hXQLs0iv.js runtime-C9VbgQw-.js student-challenge-rCeqmr0s.js",
-    "sha256": "9b623310b3210bf64164758257b3fade7025d32c1319b5a5ffee728b8cd887d9"
+    "file": "challenge-kit-C8zUjS5i.js index-CpUsKpCy.js runtime-C9VbgQw-.js student-challenge-BNV0ujqW.js",
+    "sha256": "7f9cc71db68b57349a26742241fc0808a81365bb3169819a476aa1e52d912b4b"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The coalition Challenge the worked program wins exactly as predicted: ad-hoc always, akl-taylor never, ad-hoc-any exactly when the gcd divides",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:22:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:22:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The coalition Challenge the control — a member’s own key — never wins"
@@ -32,8 +32,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-CBqyQS5j.js runtime-C9VbgQw-.js student-challenge-CLl4YIAf.js",
-        "sha256": "36f13b91516f2884e72be4974b5549482119486912e3fe35916e7c57c5b0ab12"
+        "file": "challenge-kit-C8zUjS5i.js index-DQJMa_uz.js runtime-C9VbgQw-.js student-challenge-Dd_IJzWh.js",
+        "sha256": "332ae53efb050070d8e3d99a3043696180acf52edff860f281049194ea26d1c6"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -45,14 +45,14 @@
       "name": "a second call allowed",
       "owner": "The coalition Challenge fails closed: arguments to collude, a second call, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:78:44\n    at process.processTicksAndRejections (node"
+        "Error: promise resolved \"{ …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:78:44\n    at process.processTicksAndRejections (node"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-CMSuJ0MA.js runtime-C9VbgQw-.js student-challenge-DEw6jDBR.js",
-        "sha256": "159a4059f218b0cdad56d256f8e26c801a8a2365639d6a2efb11361c98870a85"
+        "file": "challenge-kit-C8zUjS5i.js index-BM113Uzb.js runtime-C9VbgQw-.js student-challenge-as5DTVaP.js",
+        "sha256": "b03db60d36c5b7f764fb0f41e8f068b2f0d5af706c21161f9bef0c2c6e5c7ce3"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -64,14 +64,14 @@
       "name": "an argument accepted",
       "owner": "The coalition Challenge fails closed: arguments to collude, a second call, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:71:43\n    at process.processTicksAndRejections (node"
+        "Error: promise resolved \"{ …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:71:43\n    at process.processTicksAndRejections (node"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-BVVgpOUn.js runtime-C9VbgQw-.js student-challenge-D0Zr7hB7.js",
-        "sha256": "aba3ad5670900bd374f717bf8b984d365860ab59a93c24ced003e20b7717bc6a"
+        "file": "challenge-kit-C8zUjS5i.js index-DH1crxH9.js runtime-C9VbgQw-.js student-challenge-B8F3GczG.js",
+        "sha256": "6852911b6e5909c2f46ff454442c6b718a669ba9959348be52f3478b8d7de680"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -83,14 +83,14 @@
       "name": "the Akl–Taylor exercise deals the ad hoc assignment",
       "owner": "The coalition Challenge the view: a 1024-bit modulus, every t, exactly two members that may not read the target, no k0",
       "failureMessages": [
-        "AssertionError: seed 6: expected true to be false // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:60:123\n    at file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-key-hierarchy/node_modules"
+        "AssertionError: seed 6: expected true to be false // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:60:123\n    at file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-key-hierarchy/node_modules"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-CbIZ4dkl.js runtime-C9VbgQw-.js student-challenge-BG_rLGcy.js",
-        "sha256": "f8a9f240bdb017008f357e58debaafac764b2b5729e73bb5f66851327ffa9a46"
+        "file": "challenge-kit-C8zUjS5i.js index-CoW0GVMg.js runtime-C9VbgQw-.js student-challenge-DUbnt8hS.js",
+        "sha256": "4926304ba48868b17ab10999b595ff303eab1b364cff947fe1b5358be78c0f1f"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -102,7 +102,7 @@
       "name": "a target the coalition may read",
       "owner": "The coalition Challenge the view: a 1024-bit modulus, every t, exactly two members that may not read the target, no k0",
       "failureMessages": [
-        "AssertionError: expected [ 'Research', 'Audit', 'Lab' ] to not include 'Research'\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1794:15)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1737:25)\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:55:55\n    at file:///home/claude/crypto-lab-key-hierarchy/node_m"
+        "AssertionError: expected [ 'Research', 'Audit', 'Lab' ] to not include 'Research'\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1794:15)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1737:25)\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:55:55\n    at file:///home/claude/crypto-lab-key-hierarchy/node_m"
       ],
       "otherFailures": [
         "The coalition Challenge the worked program wins exactly as predicted: ad-hoc always, akl-taylor never, ad-hoc-any exactly when the gcd divides",
@@ -112,8 +112,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-jFupWGeJ.js runtime-C9VbgQw-.js student-challenge-DwsT0EHi.js",
-        "sha256": "de2a81638b54804d1ae9bfddce4ce3553b3df3985f2f40025d21ffcae5bff0da"
+        "file": "challenge-kit-C8zUjS5i.js index-Bks8HSIo.js runtime-C9VbgQw-.js student-challenge-Bv7RjzeS.js",
+        "sha256": "f5dd1935e86503145a6920a3edcb97605516eb9f297d09cba3bf5a639b1ecc75"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -125,7 +125,7 @@
       "name": "the key of the wrong class scored",
       "owner": "The coalition Challenge the worked program wins exactly as predicted: ad-hoc always, akl-taylor never, ad-hoc-any exactly when the gcd divides",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:22:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:22:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The coalition Challenge the control — a member’s own key — never wins"
@@ -133,8 +133,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-CiKceV-K.js runtime-C9VbgQw-.js student-challenge-XwgKYW_0.js",
-        "sha256": "8356dbf37cf7045a669f442a3815612060b958394581ff6d118e64d8ab51f7f2"
+        "file": "challenge-kit-C8zUjS5i.js index-Do2ALWRy.js runtime-C9VbgQw-.js student-challenge-BMi71guF.js",
+        "sha256": "a1ac1e2f89aeb306ba4e696e4ce41e94de16b2e20a32c7c0a1e5fbb3f8429dfe"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -146,14 +146,14 @@
       "name": "forgotten sticky failure",
       "owner": "The coalition Challenge fails closed: arguments to collude, a second call, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:72:42\n    at process.processTicksAndRejections (node"
+        "Error: promise resolved \"{ …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:72:42\n    at process.processTicksAndRejections (node"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-DhJu3Hdy.js runtime-C9VbgQw-.js student-challenge-DcIRJg76.js",
-        "sha256": "4a6445aebbb0f9f915ff312e031de78622193c70f75183da711b094bae16dbfa"
+        "file": "challenge-kit-C8zUjS5i.js index-BIZRrchh.js runtime-C9VbgQw-.js student-challenge-D8eHb4b-.js",
+        "sha256": "8b112312c6e03faac661235bdc50515f43a2f54544b090414ae38f48fd35682d"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -165,14 +165,14 @@
       "name": "any answer accepted",
       "owner": "The coalition Challenge fails closed: arguments to collude, a second call, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:86:43\n    at process.processTicksAndReje"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:86:43\n    at process.processTicksAndReje"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-BemTbEtF.js runtime-C9VbgQw-.js student-challenge-R9sm19Pu.js",
-        "sha256": "90a414a7b2f399f06ecbb05e306273f98fd43195c455435142bfae77ecc0daa8"
+        "file": "challenge-kit-C8zUjS5i.js index-B5c8A5SI.js runtime-C9VbgQw-.js student-challenge-CSy0bPZ5.js",
+        "sha256": "d6fad097cc3e7ab6ebbe2dda7d2fe925bddbc3c66303a9f187bd76bc2e4663ac"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -184,14 +184,14 @@
       "name": "answer before a call accepted",
       "owner": "The coalition Challenge fails closed: arguments to collude, a second call, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:81:45\n    at process.processTicksAndReje"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-key-hierarchy/node_modules/chai/index.js:1696:22)\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:81:45\n    at process.processTicksAndReje"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-KxIym-x3.js runtime-C9VbgQw-.js student-challenge-DuUyZZGq.js",
-        "sha256": "b833a9a9563c4e31e2e61ecefcb48354010efd890be243640d35985911d4d21e"
+        "file": "challenge-kit-C8zUjS5i.js index-DPl3K92P.js runtime-C9VbgQw-.js student-challenge-BpPhbVH2.js",
+        "sha256": "bcb334f2ed26013cab59903f22b6a92217675932520096d021fcfaee00bcdf26"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -203,16 +203,14 @@
       "name": "the game ignores its random source",
       "owner": "The coalition Challenge the worked program wins exactly as predicted: ad-hoc always, akl-taylor never, ad-hoc-any exactly when the gcd divides",
       "failureMessages": [
-        "AssertionError: seed 1: expected true to be false // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-TASJjK/src/challenge/hier-game.test.ts:30:70\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: seed 1: expected true to be false // Object.is equality\n    at /tmp/key-hierarchy-challenge-mutations-Jnt2Db/src/challenge/hier-game.test.ts:30:70\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-key-hierarchy/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
-      "otherFailures": [
-        "The coalition Challenge fails closed: arguments to collude, a second call, an answer first, a malformed answer, sticky failure"
-      ],
+      "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-C8zUjS5i.js index-NVKwYFte.js runtime-C9VbgQw-.js student-challenge-DK5Ag9Xl.js",
-        "sha256": "cd4460a0d67aceb09527c0e63a66b2ae0fc589a2c5abc6dd469f82e229e83d2a"
+        "file": "challenge-kit-C8zUjS5i.js index-D_jQzZrt.js runtime-C9VbgQw-.js student-challenge-CBtUtyRB.js",
+        "sha256": "8974eed15d010746dcd9fae590e1ba9586a7a57ed34477aed4441cc321a3858e"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -223,8 +221,8 @@
   ],
   "restoredPassed": 7,
   "restoredBundle": {
-    "file": "challenge-kit-C8zUjS5i.js index-hXQLs0iv.js runtime-C9VbgQw-.js student-challenge-rCeqmr0s.js",
-    "sha256": "9b623310b3210bf64164758257b3fade7025d32c1319b5a5ffee728b8cd887d9"
+    "file": "challenge-kit-C8zUjS5i.js index-CpUsKpCy.js runtime-C9VbgQw-.js student-challenge-BNV0ujqW.js",
+    "sha256": "7f9cc71db68b57349a26742241fc0808a81365bb3169819a476aa1e52d912b4b"
   },
   "restored": true,
   "allKilled": true

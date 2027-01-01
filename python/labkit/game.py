@@ -3,15 +3,14 @@
 For this classroom game only. This is an independent Python implementation of
 the page's game (src/challenge/hier-game.ts), written from the same definitions:
 
-Akl-Taylor (ACM TOCS 1983, as MacKinnon, Taylor, Meijer and Akl restate it, IEEE TC
-1985): an RSA modulus M, a secret k0, a public integer t_i per class, and the key
+Akl-Taylor (ACM TOCS 1983, section 3.2): an RSA modulus M, a secret k0, a public integer t_i per class, and the key
 K_i = k0^t_i mod M. A class derives a lower class's key as K^(t_lower / t_own).
 
-The poset is MacKinnon et al.'s six-class example: Director above Finance and
+The poset is Akl and Taylor's six-class example (their Figs. 1 and 2): Director above Finance and
 Research; Finance above Payroll and Audit; Research above Audit and Lab.
 
 ad hoc assignment: t = (1, a, b, a^2, ab, b^2) for two distinct primes a, b below 256
-(MacKinnon et al.'s Fig. 1 is a = 2, b = 3).
+(Akl and Taylor's Fig. 1 is a = 2, b = 3).
 Akl-Taylor primes: six distinct primes below 256, t_i = product of the primes of the
 classes NOT below i.
 

@@ -9,6 +9,13 @@ acceptance checks), never read from the implementation.
 
 > **STATUS: READY — written and checked by the building session; the owner has not reviewed it.**
 
+> **Correction, later on 1 January 2027 (originals read).** The owner supplied Akl and Taylor (1983) and
+> Yeh (2005, 2008). The ad hoc assignment of Fig. 1, its break, the gcd condition (their Proposition 2)
+> and the prime assignment (eq. (2), Fig. 2; Proposition 3) are all in Akl and Taylor §3.2; MacKinnon
+> et al. reprint them. Where this brief credits MacKinnon et al. with those, or says an original was not
+> read, read `docs/accuracy-findings.md` rows 1–5 and 19–25 instead. The brief is otherwise kept as
+> written.
+
 **Where this lab came from.** The owner's roadmap of labs still to build lists, as #15:
 "Hierarchical key assignment (Akl–Taylor) and the published breaks of access-control schemes", with
 a Master Catalog cluster of 66 papers, and notes that Attribute Gate is attribute-based encryption, a

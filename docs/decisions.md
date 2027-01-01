@@ -44,10 +44,26 @@ Recorded instead of stopping to ask (build date 2027-01-01).
     over the same cases (0) — with primes below 256 so that every t is a safe integer on the shared
     runner's wire, and the modulus and keys as decimal strings.
 13. **Further reading** is the six sources the lab teaches from: Akl–Taylor (not in the library;
-    taught through MacKinnon et al.'s restatement, and the note says so), MacKinnon et al.
+    taught through MacKinnon et al.'s restatement, and the note says so — superseded by item 15), MacKinnon et al.
     (CL29130), Ateniese et al. (EP2006-0225), Atallah et al. (CL11675), RFC 2104 and SP 800-38D.
     Crampton, Martin and Wild's survey (CSFW 2006) was not in the library and not read, so it is not
     cited.
 14. **Non-goals** named on the page and in the README: Ateniese et al.'s general case (seam in
     `src/hier/yeh.ts`), Atallah et al.'s shortcut edges (seam in `src/hier/abff.ts`), other
     time-bound schemes, key-indistinguishability games, attribute-based encryption.
+15. **Originals read (later the same day).** The owner supplied Akl and Taylor (ACM TOCS 1983), Yeh
+    (ACM CIKM 2005) and Yeh (IPL 2008); they sit in the library's "04 - Upload New Papers Here" intake
+    with no Paper ID yet, so `catalogId` stays null. Akl and Taylor §3.2 contains the ad hoc
+    assignment of Fig. 1, its break, Proposition 2 (the gcd condition), the prime assignment (eq. (2),
+    Fig. 2) and Proposition 3; MacKinnon et al.'s §II reprints both figures and cites [1] for the
+    proof. The page, README, claims, reading notes, worksheet, Challenge question and Python kit
+    docstring now credit Akl and Taylor for those and MacKinnon et al. for condition (b)'s wording,
+    the canonical assignment (Fig. 3) and Theorem 2. Exhibit 02's assignment labels now read "Ad hoc
+    (Akl–Taylor, Fig. 1)" and "Canonical (MacKinnon et al., Fig. 3)". Further reading grows to eight
+    entries (Yeh 2005 and 2008 added; the page mentions both). Details and page numbers:
+    `docs/review-2027-01-01.md` (H3, "Originals") and `docs/accuracy-findings.md` rows 19–25.
+16. **Yeh's scheme made generic in code, not on the page.** `src/hier/yeh.ts` now builds the keys,
+    Der's exponent and Lemma 4.10's root step through hierarchy-generic helpers (`yehScheme`,
+    `derExponent`, `eRoot`), and the three-class page path goes through them, so the unit suite can
+    run Yeh's own six-class example on the same code. The page's hierarchy is unchanged. New
+    mutations M25–M27.

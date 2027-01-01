@@ -349,17 +349,35 @@ test.describe('displayed claims', () => {
 
   test('review H2 and H3: direction, condition (b), the grid and security kept apart; every borrowed scheme attributed and the encodings marked as this lab’s', async ({ page }) => {
     await boot(page, 'dark');
-    await expect(page.locator('#panel-keys .panel-intro')).toContainText('as MacKinnon et al. (1985) restate it (the 1983 paper itself was not read for this lab)');
+    // Attribution checked against the originals (Akl–Taylor 1983 §3.2 and Appendix A; Yeh 2005, 2008).
+    await expect(page.locator('#panel-keys .panel-intro')).toContainText('Akl and Taylor’s 1983 answer (ACM TOCS, §3.2)');
+    await expect(page.locator('#panel-keys')).toContainText('Akl and Taylor’s own prime assignment, their eq. (2) and Fig. 2');
+    await expect(page.locator('body')).not.toContainText('not read for this lab');
+    await expect(page.locator('body')).not.toContainText('as MacKinnon et al. (1985) restate it');
     await openTab(page, /Two classes, one key/);
+    const collusion = page.locator('#panel-collusion');
+    await expect(collusion.locator('.panel-intro')).toContainText('Akl and Taylor (1983) showed it themselves');
+    await expect(collusion.locator('.panel-intro')).toContainText('Their Proposition 2 says exactly when a group can');
+    await expect(collusion).toContainText('Fig. 1 is Akl and Taylor’s ad hoc assignment (t = 1, 2, 3, 4, 6, 9) and its break');
+    await expect(collusion).toContainText('which their Proposition 3 shows no coalition can break this way');
+    await expect(collusion).toContainText('MacKinnon, Taylor, Meijer and Akl (1985) reprint both figures; Fig. 3 is their canonical assignment');
+    await expect(collusion).not.toContainText('MacKinnon, Taylor, Meijer and Akl (1985) showed');
+    await expect(page.locator('#tk-assign')).toContainText('Ad hoc (Akl–Taylor, Fig. 1)');
+    await expect(page.locator('#tk-assign')).toContainText('Canonical (MacKinnon et al., Fig. 3)');
     const kinds = page.locator('#tk-kinds');
     await expect(kinds).toBeVisible();
     await expect(kinds.locator('dt')).toHaveText(['Direction (divisibility)', 'Condition (b) (a gcd test)', 'The pair grid (an observation)', 'Security (assumed, not shown)']);
     await expect(kinds).toContainText('refuses one before it assigns any t');
+    await expect(kinds).toContainText('Akl and Taylor’s Proposition 2, written by MacKinnon et al. as condition (b)');
     await expect(kinds).toContainText('not a security proof');
+    // H2: the assumption is exactly Appendix A's belief — no more, no less.
+    await expect(kinds).toContainText('Akl and Taylor’s Appendix A rests on one belief: that taking r-th roots modulo M, for any whole r > 1, is as hard as factoring M');
     await expect(kinds).toContainText('p and q random, secret and destroyed');
     await expect(kinds).toContainText('No proof is run on this page.');
+    await expect(kinds).not.toContainText('g-th roots modulo M are hard');
     await openTab(page, /Keys that expire/);
-    await expect(page.locator('#panel-expire')).toContainText('Yeh’s own paper was not read for this lab. The scheme is built as Ateniese et al. describe it in their Fig. 3');
+    await expect(page.locator('#panel-expire')).toContainText('The scheme is Yeh’s (CIKM 2005, §2), built as Ateniese et al. restate it in their Fig. 3 and checked against Yeh’s own text');
+    await expect(page.locator('#panel-expire')).toContainText('Yeh’s 2008 journal version gives each subscriber a set of weeks instead of an interval, with the same formulas; the same attack applies.');
     await openTab(page, /Edge tokens/);
     await expect(page.locator('#panel-edges')).toContainText('are this lab’s concrete choices, not the paper’s text');
   });

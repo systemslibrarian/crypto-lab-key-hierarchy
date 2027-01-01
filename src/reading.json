@@ -1,19 +1,35 @@
 [
   {
-    "label": "The scheme",
+    "label": "The scheme, its collusion break and the prime assignment",
     "citation": "Selim G. Akl and Peter D. Taylor, “Cryptographic solution to a problem of access control in a hierarchy,” ACM Transactions on Computer Systems 1(3), 1983, pp. 239–248.",
     "doi": "10.1145/357369.357372",
     "catalogId": null,
     "checkedUtc": "2027-01-01",
-    "note": "Keys down, never up: The scheme the exhibit runs: one secret k0, a public integer t for each class, and the key k0^t modulo an RSA modulus, so that a class derives a lower key by raising its own to a whole-number power. Read here through MacKinnon et al.’s restatement. Challenge: The prime assignment of the third exercise, under which every outsider’s t carries the target’s prime and the gcd never divides."
+    "note": "Keys down, never up: The scheme the exhibit runs (Section 3.2): one secret k0, a public integer t for each class, and the key k0^t modulo an RSA modulus, so that a class derives a lower key by raising its own to a whole-number power. Its prime assignment, eq. (2) and Fig. 2, gives the t values: each class’s t multiplies the primes of the classes not below it. Two classes, one key: Section 3.2 gives the ad hoc assignment of Fig. 1 and its break, K_i^−2·K_j = k0; Proposition 2, that a group can compute a key exactly when the gcd of its t divides the key’s t; and Proposition 3, that the prime assignment stops every coalition. Appendix A rests this on the belief that roots modulo M are as hard as factoring M. Challenge: The attack the game asks for, their Proposition 2: a coalition combines its keys by extended Euclid into k0 to the power gcd of its t, and wins exactly when that gcd divides the target’s t. Their prime assignment is the third exercise, under which every outsider’s t carries the target’s prime and the gcd never divides."
   },
   {
-    "label": "The collusion break and the canonical assignment",
+    "label": "Condition (b) and the canonical assignment",
     "citation": "Stephen J. MacKinnon, Peter D. Taylor, Henk Meijer and Selim G. Akl, “An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy,” IEEE Transactions on Computers C-34(9), 1985, pp. 797–802.",
     "doi": "10.1109/tc.1985.1676635",
     "catalogId": "CL29130",
     "checkedUtc": "2027-01-01",
-    "note": "Keys down, never up: Their Fig. 2 is the prime assignment this exhibit uses: each class’s t multiplies the primes of the classes not below it, so t_holder divides t_target exactly when the target is below the holder. Two classes, one key: Section II shows that an ad hoc t can satisfy the divisibility rule and still let users combine keys, with the Fig. 1 example K_i^−2·K_j = k0, and states condition (b) on the gcd of the outsiders’ t. Section III builds the canonical assignment of Fig. 3 from chains of prime powers. Challenge: The attack the game asks for: a coalition combines its keys by extended Euclid into k0 to the power gcd of its t, and wins exactly when that gcd divides the target’s t."
+    "note": "Two classes, one key: Section II reprints Akl and Taylor’s Figs. 1 and 2 and writes the gcd condition as condition (b). Section III builds the canonical assignment of Fig. 3 from chains of prime powers, and Theorem 2 shows that every minimal assignment meeting conditions (a) and (b) is canonical. Challenge: Condition (b), the name the worksheet’s question uses for the gcd condition."
+  },
+  {
+    "label": "The time-bound scheme",
+    "citation": "Jyh-haw Yeh, “An RSA-based time-bound hierarchical key assignment scheme for electronic article subscription,” ACM CIKM 2005, pp. 285–286.",
+    "doi": "10.1145/1099554.1099629",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Keys that expire: The scheme the exhibit runs (Section 2): an RSA modulus, a public exponent per class and per period with secret inverses, and one user key for an interval of periods. Section 3 claims it resists collusion."
+  },
+  {
+    "label": "The time-bound scheme with sets of periods",
+    "citation": "Jyh-haw Yeh, “A secure time-bound hierarchical key assignment scheme based on RSA public key cryptosystem,” Information Processing Letters 105(4), 2008, pp. 117–120.",
+    "doi": "10.1016/j.ipl.2007.08.017",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Keys that expire: The journal version: the same construction with a set of periods per user instead of an interval. The same attack applies."
   },
   {
     "label": "A time-bound scheme broken",
@@ -21,7 +37,7 @@
     "doi": "10.1145/1180405.1180441",
     "catalogId": "EP2006-0225",
     "checkedUtc": "2027-01-01",
-    "note": "Keys that expire: Section 4.2 of the full version describes Yeh’s RSA-based time-bound scheme (their Fig. 3) and breaks it: two subscribers in different classes and overlapping weeks combine their secrets by extended Euclid (their Lemma 4.10) into a key neither was given. The paper then gives provably secure constructions."
+    "note": "Keys that expire: Section 4.2 of the full version restates Yeh’s scheme (their Fig. 3) and breaks it: two subscribers in different classes and overlapping weeks combine their secrets by extended Euclid (their Lemma 4.10) into a key neither was given. The paper then gives provably secure constructions."
   },
   {
     "label": "Edge tokens",

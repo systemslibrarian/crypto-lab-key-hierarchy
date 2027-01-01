@@ -6,7 +6,7 @@ with the Challenge tab of the lab (and the Python kit you can download from it).
 
 ## The game
 
-- The hierarchy is MacKinnon et al.'s six-class example: the Director above
+- The hierarchy is Akl and Taylor's six-class example: the Director above
   Finance and Research; Finance above Payroll and Audit; Research above Audit
   and Lab.
 - Each game draws a fresh 1024-bit RSA modulus M (two random 512-bit primes), a
@@ -35,7 +35,7 @@ with the Challenge tab of the lab (and the Python kit you can download from it).
   Extended Euclid finds x, y with x·t_a + y·t_b = g = gcd(t_a, t_b), so the
   coalition holds k0^g, and then any key whose t is a multiple of g.
 - `ad-hoc`: gcd(a², b²) = 1, so the coalition computes k0 itself, the Director's
-  key (MacKinnon et al.'s Fig. 1 example is a = 2, b = 3: K_Payroll^−2·K_Lab =
+  key (Akl and Taylor's own Fig. 1 example is a = 2, b = 3: K_Payroll^−2·K_Lab =
   k0). Success 1.
 - `ad-hoc-any`: of the 29 ways to pick two classes and a class neither may read,
   the gcd divides the target's t in 11 — for every choice of a and b (checked for
@@ -65,13 +65,16 @@ suite replays the same games through its own implementation.
    stop at k0^g under the primes?
 2. Which single-class check would have caught the ad hoc assignment's weakness?
    (Exhibit 02 shows every one of them passing.)
-3. State MacKinnon et al.'s condition (b) in your own words.
+3. State Akl and Taylor's gcd condition (their Proposition 2; MacKinnon et al.'s
+   condition (b)) in your own words.
 
 ## Further reading
 
-- **The scheme.** Akl and Taylor, “Cryptographic solution to a problem of access control in a hierarchy,” ACM TOCS 1(3), 1983. [doi:10.1145/357369.357372](https://doi.org/10.1145/357369.357372)
+- **The scheme, its collusion break and the prime assignment.** Akl and Taylor, “Cryptographic solution to a problem of access control in a hierarchy,” ACM TOCS 1(3), 1983. [doi:10.1145/357369.357372](https://doi.org/10.1145/357369.357372)
+- **The time-bound scheme.** Yeh, “An RSA-based time-bound hierarchical key assignment scheme for electronic article subscription,” ACM CIKM 2005. [doi:10.1145/1099554.1099629](https://doi.org/10.1145/1099554.1099629)
+- **The time-bound scheme with sets of periods.** Yeh, “A secure time-bound hierarchical key assignment scheme based on RSA public key cryptosystem,” IPL 105(4), 2008. [doi:10.1016/j.ipl.2007.08.017](https://doi.org/10.1016/j.ipl.2007.08.017)
 - **A time-bound scheme broken.** Ateniese, De Santis, Ferrara and Masucci, “Provably-secure time-bound hierarchical key assignment schemes,” ACM CCS 2006. [doi:10.1145/1180405.1180441](https://doi.org/10.1145/1180405.1180441)
 - **Edge tokens.** Atallah, Blanton, Fazio and Frikken, “Dynamic and Efficient Key Management for Access Hierarchies,” ACM TISSEC 12(3), 2009. [doi:10.1145/1455526.1455531](https://doi.org/10.1145/1455526.1455531)
 - **HMAC.** Krawczyk, Bellare and Canetti, RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104)
 - **GCM.** Dworkin, NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D)
-- **The collusion break and the canonical assignment.** MacKinnon, Taylor, Meijer and Akl, “An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy,” IEEE TC C-34(9), 1985. [doi:10.1109/tc.1985.1676635](https://doi.org/10.1109/tc.1985.1676635)
+- **Condition (b) and the canonical assignment.** MacKinnon, Taylor, Meijer and Akl, “An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy,” IEEE TC C-34(9), 1985. [doi:10.1109/tc.1985.1676635](https://doi.org/10.1109/tc.1985.1676635)

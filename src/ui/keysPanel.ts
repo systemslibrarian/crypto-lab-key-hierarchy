@@ -1,6 +1,6 @@
 /**
  * Exhibit 01 — Keys down, never up. Akl–Taylor over a real RSA modulus generated
- * in the page, with Akl–Taylor's prime assignment (MacKinnon et al. Fig. 2).
+ * in the page, with Akl–Taylor's prime assignment (their eq. (2) and Fig. 2).
  */
 import { classChecks, derive, freshAklKeys, type AklKeys } from '../hier/akl';
 import { bitLength } from '../hier/bigmath';
@@ -138,7 +138,7 @@ export function renderKeysPanel(root: HTMLElement): void {
     panelIntro(
       'Keys down, never up',
       'An organisation sorts its data into classes: the Director may read everything, Finance reads Payroll and Audit, Research reads Audit and the Lab. Each class encrypts its data under its own key. The question is how to hand out keys so that a higher class can work out every lower class’s key — and a lower class can never work out a higher one.',
-      'Akl and Taylor’s 1983 answer, as MacKinnon et al. (1985) restate it (the 1983 paper itself was not read for this lab): one secret number k0, one public number t for each class, and each class’s key is k0 raised to its t, modulo an RSA modulus M. A class can raise its own key to a further power, but it cannot take a root modulo M.',
+      'Akl and Taylor’s 1983 answer (ACM TOCS, §3.2): one secret number k0, one public number t for each class, and each class’s key is k0 raised to its t, modulo an RSA modulus M. A class can raise its own key to a further power, but it cannot take a root modulo M.',
     ),
     diagram,
     h('div', { class: 'controls' },
@@ -148,7 +148,7 @@ export function renderKeysPanel(root: HTMLElement): void {
     ),
     out,
     matrix,
-    note('info', 'The t values are Akl–Taylor’s prime assignment, MacKinnon et al.’s Fig. 2: each class has a prime (Director 2, Finance 3, Research 5, Payroll 7, Audit 11, Lab 13), and a class’s t multiplies the primes of every class ', h('em', {}, 'not'), ' below it. So t_holder divides t_target exactly when the target is below the holder.'),
+    note('info', 'The t values are Akl and Taylor’s own prime assignment, their eq. (2) and Fig. 2: each class has a prime (Director 2, Finance 3, Research 5, Payroll 7, Audit 11, Lab 13), and a class’s t multiplies the primes of every class ', h('em', {}, 'not'), ' below it. So t_holder divides t_target exactly when the target is below the holder.'),
     raw,
     threatModel({
       attacker: 'One class, holding only its own key and the public M and t values.',

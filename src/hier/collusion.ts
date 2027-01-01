@@ -1,5 +1,6 @@
 /**
- * The coalition attack on an Akl–Taylor assignment (MacKinnon et al. §II).
+ * The coalition attack on an Akl–Taylor assignment (Akl and Taylor 1983, §3.2,
+ * Proposition 2 and the Fig. 1 break; restated in MacKinnon et al. §II).
  *
  * Classes that pool their keys K_s = k0^{t_s} can compute any product of integer
  * powers of them, i.e. k0^{Σ c_s·t_s}. Extended Euclid gives coefficients with

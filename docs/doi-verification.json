@@ -14,10 +14,19 @@
       "venue": "ACM Transactions on Computer Systems",
       "pages": "239-248",
       "catalogId": null,
-      "catalogNote": "Not in the Master Catalog (searched by title and DOI on 2027-01-01). The ACM Digital Library refused an automated fetch, so the paper was not read; the page teaches it only as MacKinnon et al. §II restate it, and the note says so.",
+      "catalogNote": "Read in full on 2027-01-01 in the owner's copy (supplied that day; in the library's \"04 - Upload New Papers Here\" intake, no Paper ID yet): §3.2, Figs. 1–2 (p. 243), Propositions 1–3, Appendices A–B. Earlier the same day it was not in the Master Catalog and the ACM DL refused an automated fetch; the page now cites it directly. Crossref (re-checked 2027-01-01): Selim G. Akl and Peter D. Taylor, TOCS 1(3), Aug 1983, pp. 239–248.",
       "citation": "Selim G. Akl and Peter D. Taylor, “Cryptographic solution to a problem of access control in a hierarchy,” ACM Transactions on Computer Systems 1(3), 1983, pp. 239–248.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1145/357369.357372",
-      "checkedUtc": "2027-01-01"
+      "checkedUtc": "2027-01-01",
+      "crossref": {
+        "checked": true,
+        "title": "Cryptographic solution to a problem of access control in a hierarchy",
+        "container": "ACM Transactions on Computer Systems",
+        "volume": "1",
+        "issue": "3",
+        "pages": "239-248",
+        "published": "1983-08"
+      }
     },
     {
       "doi": "10.1109/tc.1985.1676635",
@@ -33,9 +42,57 @@
       "venue": "IEEE Transactions on Computers",
       "pages": "797-802",
       "catalogId": "CL29130",
-      "catalogNote": "Read in the Master Catalog copy: §I–III and Figs. 1–3. Crossref records family names only (Mackinnon, Taylor, Meijer, Akl); the citation takes the full names from the paper’s byline.",
+      "catalogNote": "Read in the Master Catalog copy: §I–III and Figs. 1–3. Crossref records family names only (Mackinnon, Taylor, Meijer, Akl); the citation takes the full names from the paper’s byline. Reread 2027-01-01 against Akl–Taylor: their Figs. 1 and 2 are Akl and Taylor's Figs. 1 and 2 (same poset, same t and primes), and §II cites [1] for the collusion result and the prime assignment.",
       "citation": "Stephen J. MacKinnon, Peter D. Taylor, Henk Meijer and Selim G. Akl, “An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy,” IEEE Transactions on Computers C-34(9), 1985, pp. 797–802.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1109/tc.1985.1676635",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1145/1099554.1099629",
+      "title": "An RSA-based time-bound hierarchical key assignment scheme for electronic article subscription",
+      "authors": [
+        "Jyh-haw Yeh"
+      ],
+      "year": 2005,
+      "openalexId": "W2086606750",
+      "venue": "ACM International Conference on Information and Knowledge Management (CIKM)",
+      "pages": "285-286",
+      "catalogId": null,
+      "catalogNote": "Read in full on 2027-01-01 in the owner's copy (supplied that day; in the library's \"04 - Upload New Papers Here\" intake, no Paper ID yet): §2 (scheme and the six-class example), §3 (security analysis, including the collusion example). Crossref: Proceedings of the 14th ACM CIKM, 2005-10-31, pp. 285–286, author Jyh-haw Yeh.",
+      "crossref": {
+        "checked": true,
+        "title": "An RSA-based time-bound hierarchical key assignment scheme for electronic article subscription",
+        "container": "Proceedings of the 14th ACM international conference on Information and knowledge management",
+        "pages": "285-286",
+        "published": "2005-10-31"
+      },
+      "citation": "Jyh-haw Yeh, “An RSA-based time-bound hierarchical key assignment scheme for electronic article subscription,” ACM CIKM 2005, pp. 285–286.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1099554.1099629",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1016/j.ipl.2007.08.017",
+      "title": "A secure time-bound hierarchical key assignment scheme based on RSA public key cryptosystem",
+      "authors": [
+        "Jyh-haw Yeh"
+      ],
+      "year": 2008,
+      "openalexId": "W1992855762",
+      "venue": "Information Processing Letters",
+      "pages": "117-120",
+      "catalogId": null,
+      "catalogNote": "Read in full on 2027-01-01 in the owner's copy (supplied that day; in the library's \"04 - Upload New Papers Here\" intake, no Paper ID yet): §2–3. The paper says it was received 21 December 2005 and available online 29 August 2007. OpenAlex records publication_year 2007 (the online date); Crossref and the paper's masthead give vol. 105, issue 4, February 2008, so the citation says 2008.",
+      "crossref": {
+        "checked": true,
+        "title": "A secure time-bound hierarchical key assignment scheme based on RSA public key cryptosystem",
+        "container": "Information Processing Letters",
+        "volume": "105",
+        "issue": "4",
+        "pages": "117-120",
+        "published": "2008-02"
+      },
+      "citation": "Jyh-haw Yeh, “A secure time-bound hierarchical key assignment scheme based on RSA public key cryptosystem,” Information Processing Letters 105(4), 2008, pp. 117–120.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1016/j.ipl.2007.08.017",
       "checkedUtc": "2027-01-01"
     },
     {
