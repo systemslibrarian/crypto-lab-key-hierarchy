@@ -1,0 +1,114 @@
+{
+  "checkedUtc": "2027-01-01",
+  "scope": "Bibliographic checks for every DOI in src/reading.json against OpenAlex (and Crossref, where it has a record), with what was read of each. No DOI was guessed.",
+  "records": [
+    {
+      "doi": "10.1145/357369.357372",
+      "title": "Cryptographic solution to a problem of access control in a hierarchy",
+      "authors": [
+        "Selim G. Akl",
+        "Peter Taylor"
+      ],
+      "year": 1983,
+      "openalexId": "W2031338211",
+      "venue": "ACM Transactions on Computer Systems",
+      "pages": "239-248",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog (searched by title and DOI on 2027-01-01). The ACM Digital Library refused an automated fetch, so the paper was not read; the page teaches it only as MacKinnon et al. §II restate it, and the note says so.",
+      "citation": "Selim G. Akl and Peter D. Taylor, “Cryptographic solution to a problem of access control in a hierarchy,” ACM Transactions on Computer Systems 1(3), 1983, pp. 239–248.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/357369.357372",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1109/tc.1985.1676635",
+      "title": "An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy",
+      "authors": [
+        "Mackinnon",
+        "Taylor",
+        "Meijer",
+        "Akl"
+      ],
+      "year": 1985,
+      "openalexId": "W1840081982",
+      "venue": "IEEE Transactions on Computers",
+      "pages": "797-802",
+      "catalogId": "CL29130",
+      "catalogNote": "Read in the Master Catalog copy: §I–III and Figs. 1–3. Crossref records family names only (Mackinnon, Taylor, Meijer, Akl); the citation takes the full names from the paper’s byline.",
+      "citation": "Stephen J. MacKinnon, Peter D. Taylor, Henk Meijer and Selim G. Akl, “An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy,” IEEE Transactions on Computers C-34(9), 1985, pp. 797–802.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tc.1985.1676635",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1145/1180405.1180441",
+      "title": "Provably-secure time-bound hierarchical key assignment schemes",
+      "authors": [
+        "Giuseppe Ateniese",
+        "Alfredo De Santis",
+        "Anna Lisa Ferrara",
+        "Barbara Masucci"
+      ],
+      "year": 2006,
+      "openalexId": "W2042590602",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "288-297",
+      "catalogId": "EP2006-0225",
+      "catalogNote": "The Master Catalog copy is the full version (IACR ePrint 2006/225, read from the library, not fetched from IACR): §4.2, Lemma 4.10, Figs. 3 and 4. The CCS 2006 abstract (OpenAlex) states the collusion result. The journal version (J. Cryptology 25(2), 2012, doi:10.1007/s00145-010-9094-6) was fetched and does not contain the attack, so the conference version is cited.",
+      "citation": "Giuseppe Ateniese, Alfredo De Santis, Anna Lisa Ferrara and Barbara Masucci, “Provably-secure time-bound hierarchical key assignment schemes,” ACM CCS 2006, pp. 288–297.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180441",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.1145/1455526.1455531",
+      "title": "Dynamic and Efficient Key Management for Access Hierarchies",
+      "authors": [
+        "Mikhail J. Atallah",
+        "Marina Blanton",
+        "Nelly Fazio",
+        "Keith B. Frikken"
+      ],
+      "year": 2009,
+      "openalexId": "W2021328268",
+      "venue": "ACM Transactions on Information and System Security",
+      "pages": "1-43",
+      "catalogId": "CL11675",
+      "catalogNote": "Read in the Master Catalog copy (the journal version, filed as an alternate of CL11675, whose primary row is the CCS 2005 conference paper doi:10.1145/1102120.1102147): §4, §5, §6.",
+      "citation": "Mikhail J. Atallah, Marina Blanton, Nelly Fazio and Keith B. Frikken, “Dynamic and Efficient Key Management for Access Hierarchies,” ACM Transactions on Information and System Security 12(3), 2009, pp. 1–43.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1455526.1455531",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.17487/RFC2104",
+      "title": "HMAC: Keyed-Hashing for Message Authentication",
+      "authors": [
+        "Hugo Krawczyk",
+        "Mihir Bellare",
+        "Ran Canetti"
+      ],
+      "year": 1997,
+      "openalexId": "W1656678770",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog. The RFC Editor copy; test vectors from RFC 4231 §4.7–4.8 (fetched from rfc-editor.org).",
+      "citation": "H. Krawczyk, M. Bellare and R. Canetti, “HMAC: Keyed-Hashing for Message Authentication,” RFC 2104, 1997.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC2104",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "title": "Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris J. Dworkin"
+      ],
+      "year": 2007,
+      "openalexId": "W2727655671",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog. Crossref and DataCite have no record; the DOI resolves through doi.org to the NIST PDF, and OpenAlex records it (Dworkin, 2007). The AES-256-GCM vector is Test Case 16 of the GCM specification (McGrew and Viega), cross-checked with OpenSSL.",
+      "citation": "Morris J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.SP.800-38D",
+      "checkedUtc": "2027-01-01"
+    }
+  ]
+}

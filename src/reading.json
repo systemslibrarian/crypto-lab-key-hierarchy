@@ -1,0 +1,50 @@
+[
+  {
+    "label": "The scheme",
+    "citation": "Selim G. Akl and Peter D. Taylor, “Cryptographic solution to a problem of access control in a hierarchy,” ACM Transactions on Computer Systems 1(3), 1983, pp. 239–248.",
+    "doi": "10.1145/357369.357372",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Keys down, never up: The scheme the exhibit runs: one secret k0, a public integer t for each class, and the key k0^t modulo an RSA modulus, so that a class derives a lower key by raising its own to a whole-number power. Read here through MacKinnon et al.’s restatement. Challenge: The prime assignment of the third exercise, under which every outsider’s t carries the target’s prime and the gcd never divides."
+  },
+  {
+    "label": "The collusion break and the canonical assignment",
+    "citation": "Stephen J. MacKinnon, Peter D. Taylor, Henk Meijer and Selim G. Akl, “An Optimal Algorithm for Assigning Cryptographic Keys to Control Access in a Hierarchy,” IEEE Transactions on Computers C-34(9), 1985, pp. 797–802.",
+    "doi": "10.1109/tc.1985.1676635",
+    "catalogId": "CL29130",
+    "checkedUtc": "2027-01-01",
+    "note": "Keys down, never up: Their Fig. 2 is the prime assignment this exhibit uses: each class’s t multiplies the primes of the classes not below it, so t_holder divides t_target exactly when the target is below the holder. Two classes, one key: Section II shows that an ad hoc t can satisfy the divisibility rule and still let users combine keys, with the Fig. 1 example K_i^−2·K_j = k0, and states condition (b) on the gcd of the outsiders’ t. Section III builds the canonical assignment of Fig. 3 from chains of prime powers. Challenge: The attack the game asks for: a coalition combines its keys by extended Euclid into k0 to the power gcd of its t, and wins exactly when that gcd divides the target’s t."
+  },
+  {
+    "label": "A time-bound scheme broken",
+    "citation": "Giuseppe Ateniese, Alfredo De Santis, Anna Lisa Ferrara and Barbara Masucci, “Provably-secure time-bound hierarchical key assignment schemes,” ACM CCS 2006, pp. 288–297.",
+    "doi": "10.1145/1180405.1180441",
+    "catalogId": "EP2006-0225",
+    "checkedUtc": "2027-01-01",
+    "note": "Keys that expire: Section 4.2 of the full version describes Yeh’s RSA-based time-bound scheme (their Fig. 3) and breaks it: two subscribers in different classes and overlapping weeks combine their secrets by extended Euclid (their Lemma 4.10) into a key neither was given. The paper then gives provably secure constructions."
+  },
+  {
+    "label": "Edge tokens",
+    "citation": "Mikhail J. Atallah, Marina Blanton, Nelly Fazio and Keith B. Frikken, “Dynamic and Efficient Key Management for Access Hierarchies,” ACM Transactions on Information and System Security 12(3), 2009, pp. 1–43.",
+    "doi": "10.1145/1455526.1455531",
+    "catalogId": "CL11675",
+    "checkedUtc": "2027-01-01",
+    "note": "Edge tokens: Section 5’s scheme: a secret and a public label per class, t and k derived from them with a pseudorandom function, and a public encrypted token on every edge. Section 5 proves it secure against collusion from the pseudorandom function and the cipher. Adding and revoking: Section 6 handles changes: deleting an edge relabels the classes below it, so their keys change while their secrets do not, and adding a class adds its edges. No secret is handed out again."
+  },
+  {
+    "label": "HMAC",
+    "citation": "H. Krawczyk, M. Bellare and R. Canetti, “HMAC: Keyed-Hashing for Message Authentication,” RFC 2104, 1997.",
+    "doi": "10.17487/RFC2104",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Edge tokens: The pseudorandom function F in the edge tokens; the page checks it against RFC 4231’s test cases with a key longer than a block."
+  },
+  {
+    "label": "GCM",
+    "citation": "Morris J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Edge tokens: The cipher Enc that protects each edge token; an edge that fails GCM’s authentication tag stops the derivation."
+  }
+]
