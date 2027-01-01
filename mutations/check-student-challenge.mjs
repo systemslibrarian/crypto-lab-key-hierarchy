@@ -54,7 +54,7 @@ const mutations = [
   ["a target the coalition may read", [[CHALLENGE, "if (!descendants(SIX, a).has(z) && !descendants(SIX, b).has(z)) out.push([a, b, z]);", "if (!descendants(SIX, a).has(z) || !descendants(SIX, b).has(z)) out.push([a, b, z]);"]]],
   ["the key of the wrong class scored", [[CHALLENGE, "  return { view, key: K[z] };", "  return { view, key: K[a] };"]]],
   ["forgotten sticky failure", [[CHALLENGE, "    if (failure) throw failure;\n    if (closed)", "    if (closed)"]]],
-  ["any answer accepted", [[CHALLENGE, "if (!(typeof k === 'string' && k.length <= 700 && DECIMAL.test(k) && BigInt(k) < M)) return fail(new TypeError(RETURN_MESSAGE));", "if (!(typeof k === 'string')) return fail(new TypeError(RETURN_MESSAGE));"]]],
+  ["any answer accepted", [[CHALLENGE, "if (!(typeof k === 'string' && k.length <= 700 && DECIMAL.test(k) && BigInt(k) < M)) return fail(new TypeError(RETURN_MESSAGE));", "if (!(typeof k === 'string' && (k.length <= 700 || DECIMAL.test(k) || BigInt(k) < M))) return fail(new TypeError(RETURN_MESSAGE));"]]],
   ["answer before a call accepted", [[CHALLENGE, "if (pooled === 0) return fail(new Error(FIRST_MESSAGE));", "if (pooled < 0) return fail(new Error(FIRST_MESSAGE));"]]],
   ["the game ignores its random source", [[CHALLENGE, "const { view, key } = deal(id, buffered(random, 4096));", "const { view, key } = deal(id, buffered((n) => (random(0), DEFAULT_RANDOM(n)), 4096));"]]],
 ];

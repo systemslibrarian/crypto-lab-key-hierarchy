@@ -51,7 +51,7 @@ export const MUTATIONS = [
     id: 'M03', what: 'condition (b) takes the smallest outsider t instead of their gcd',
     file: 'src/hier/akl.ts',
     anchor: '    const g = outsiders.length ? egcdMany(outsiders.map((j) => t[j])).g : 0n;',
-    replace: '    const g = outsiders.length ? outsiders.map((j) => t[j]).reduce((a, b) => (b < a ? b : a)) : 0n;',
+    replace: '    const g = outsiders.length ? egcdMany([outsiders.map((j) => t[j]).reduce((a, b) => (b < a ? b : a))]).g : 0n;',
     owner: UNIT('condition (b): fails on Fig. 1 for Director, Finance, Research and Audit'),
   },
   {

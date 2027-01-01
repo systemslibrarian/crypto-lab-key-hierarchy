@@ -1,0 +1,207 @@
+{
+  "ranAt": "2027-01-01T12:47:18.891Z",
+  "baselineBundle": "8ba76d35b4795574e7058dceae7f5ded",
+  "restoredBundleMatches": true,
+  "killed": 18,
+  "total": 18,
+  "records": [
+    {
+      "id": "M01",
+      "what": "the derivation exponent inverted: t_from / t_to instead of t_to / t_from",
+      "file": "src/hier/akl.ts",
+      "owner": "npx vitest run -t \"a higher class derives a lower key as K\\\\^\\\\{t_to / t_from\\\\}; upward is refused as a non-integer quotient\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/hier/hier.test.ts > Akl–Taylor keys and derivation (brief B) > a higher class derives a lower key as K^{t_to / t_from}; upward is refused as a non-integer quotient"
+    },
+    {
+      "id": "M02",
+      "what": "the coalition multiplies its keys with the Bézout coefficients’ signs flipped",
+      "file": "src/hier/collusion.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every class check passes and Payroll \\\\+ Lab compute the Director’s key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:109:3 › displayed claims › the negative claim: every class check passes and Payroll + Lab compute the Director’s key (1.0m)"
+    },
+    {
+      "id": "M03",
+      "what": "condition (b) takes the smallest outsider t instead of their gcd",
+      "file": "src/hier/akl.ts",
+      "owner": "npx vitest run -t \"condition \\\\(b\\\\): fails on Fig\\\\. 1 for Director, Finance, Research and Audit\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/hier/hier.test.ts > MacKinnon et al.’s three assignments (paper values, brief A) > condition (b): fails on Fig. 1 for Director, Finance, Research and Audit; holds on Figs. 2 and 3 with the brief’s gcds"
+    },
+    {
+      "id": "M04",
+      "what": "the prime assignment multiplies the primes of the classes below instead of not below",
+      "file": "src/hier/poset.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"keys down, never up: every key and derivation recomputed with BigInt outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:69:3 › displayed claims › keys down, never up: every key and derivation recomputed with BigInt outside the page; upward refused (1.0m)"
+    },
+    {
+      "id": "M05",
+      "what": "Yeh: h_t is g_t itself, not its inverse modulo φ(n)",
+      "file": "src/hier/yeh.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"keys that expire: Ateniese et al\\\\.’s attack re-derived from the published p and q\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › keys that expire: Ateniese et al.’s attack re-derived from the published p and q (6.1s)"
+    },
+    {
+      "id": "M06",
+      "what": "the attack raises γ to g_t3 instead of g_t2",
+      "file": "src/hier/yeh.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"keys that expire: Ateniese et al\\\\.’s attack re-derived from the published p and q\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › keys that expire: Ateniese et al.’s attack re-derived from the published p and q (6.5s)"
+    },
+    {
+      "id": "M07",
+      "what": "Yeh’s Der keeps the target’s own e in the class part of the exponent",
+      "file": "src/hier/yeh.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"keys that expire: Ateniese et al\\\\.’s attack re-derived from the published p and q\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › keys that expire: Ateniese et al.’s attack re-derived from the published p and q (6.1s)"
+    },
+    {
+      "id": "M08",
+      "what": "HMAC domain labels swapped: t is computed with 0x01, the tag for k",
+      "file": "src/hier/abff.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"edge tokens: every HMAC and AES-GCM step re-derived with node:crypto\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:236:3 › displayed claims › edge tokens: every HMAC and AES-GCM step re-derived with node:crypto; a tampered edge is rejected (678ms)"
+    },
+    {
+      "id": "M09",
+      "what": "the edge walk drops the associated data ℓ_i ‖ ℓ_j on decryption",
+      "file": "src/hier/abff.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"edge tokens: every HMAC and AES-GCM step re-derived with node:crypto\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:236:3 › displayed claims › edge tokens: every HMAC and AES-GCM step re-derived with node:crypto; a tampered edge is rejected (1.0m)"
+    },
+    {
+      "id": "M10",
+      "what": "the edge walk keys r with the parent’s label instead of the child’s",
+      "file": "src/hier/abff.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"edge tokens: every HMAC and AES-GCM step re-derived with node:crypto\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:236:3 › displayed claims › edge tokens: every HMAC and AES-GCM step re-derived with node:crypto; a tampered edge is rejected (1.0m)"
+    },
+    {
+      "id": "M11",
+      "what": "revoking an edge skips the relabelling: the revoked class keeps the key",
+      "file": "src/hier/dynamic.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"adding and revoking: the new t recomputed and the revocation outcome repeated outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:270:3 › displayed claims › adding and revoking: the new t recomputed and the revocation outcome repeated outside the page (809ms)"
+    },
+    {
+      "id": "M12",
+      "what": "the canonical assignment starts each chain at p² instead of p",
+      "file": "src/hier/poset.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"two classes, one key: the grid re-derived\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:144:3 › displayed claims › two classes, one key: the grid re-derived — Fig. 1 falls in 11 of 29, the primes and the canonical assignment in none (1.3s)"
+    },
+    {
+      "id": "M13",
+      "what": "Miller–Rabin never rejects: every odd candidate passes",
+      "file": "src/hier/bigmath.ts",
+      "owner": "npx vitest run -t \"Miller–Rabin: known primes, Carmichael numbers and a Mersenne composite\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/hier/hier.test.ts > big-integer arithmetic > Miller–Rabin: known primes, Carmichael numbers and a Mersenne composite"
+    },
+    {
+      "id": "M14",
+      "what": "a member who may read the target alone is accepted as a coalition",
+      "file": "src/hier/collusion.ts",
+      "owner": "npx vitest run -t \"FAIL-CLOSED: fewer than two classes, a repeated class, or a member who may read the target alone\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× FAIL-CLOSED: fewer than two classes, a repeated class, or a member who may read the target alone 17ms"
+    },
+    {
+      "id": "M15",
+      "what": "the derived key shown is off by one (display)",
+      "file": "src/ui/keysPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"keys down, never up: every key and derivation recomputed with BigInt outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:69:3 › displayed claims › keys down, never up: every key and derivation recomputed with BigInt outside the page; upward refused (5.7s)"
+    },
+    {
+      "id": "M16",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/collusionPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every class check passes and Payroll \\\\+ Lab compute the Director’s key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:109:3 › displayed claims › the negative claim: every class check passes and Payroll + Lab compute the Director’s key (5.8s)"
+    },
+    {
+      "id": "M17",
+      "what": "a check inside the fixture not enforced (§4.1d bite, assertion 2)",
+      "file": "src/ui/collusionPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every class check passes and Payroll \\\\+ Lab compute the Director’s key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:109:3 › displayed claims › the negative claim: every class check passes and Payroll + Lab compute the Director’s key (1.0m)"
+    },
+    {
+      "id": "M18",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (2.6s)"
+    }
+  ]
+}
